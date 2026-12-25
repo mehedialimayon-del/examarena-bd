@@ -68,7 +68,7 @@ assert.match(html,/ExamArena-তে পড়তে এই সেবা নে�
 assert.match(html,/দেশ, বিশ্ববিদ্যালয়, ডিগ্রি ও প্রোগ্রামভেদে শর্ত আলাদা/, "Country requirements qualified");
 console.log("PASS: study abroad section content and independence checks");
 
-assert.match(html,/function showAcademy\(group\)\{\$\("academyCourses"\)\.classList\.remove\("hidden"\)/,"Switching academy tabs restores course list");
+assert.match(html,/function showAcademy\(group\)\{[^}]*\$\("academyCourses"\)\.classList\.remove\("hidden"\)/,"Switching academy tabs restores course list");
 assert.match(html,/goal&&goal\.group==="jobs"&&goal\.name==="BCS"\?history\[history\.length-1\]:null/,"BCS result is not shown for other courses");
 console.log("PASS: academy tab visibility and course-scoped dashboard assertions");
 
@@ -116,7 +116,7 @@ for(const id of ["portalHub","portalBack","portalTitle","academy","courseDetail"
  assert.match(html,new RegExp('id="'+id+'"'),"Portal element exists: "+id);
 }
 assert.match(html,/if\(portalCurrent==="quiz"&&!finished\)/,"Home requires confirmation for an active exam");
-assert.match(html,/if\(portalOpen\(id\)===false\)event\.preventDefault\(\)/,"Cancelled navigation prevents anchor change");
+assert.match(html,/else if\(portalLabels\[id\]\)\{event\.preventDefault\(\);portalOpen\(id\)\}/,"Cancelled navigation prevents anchor change");
 assert.match(html,/sessionStorage\.setItem\("examarena_portal_screen",id\)/,"Focused section persisted for refresh");
 assert.match(html,/while\(previous==="quiz"\|\|previous==="result"\)/,"Back skips intermediate quiz/result screens");
 console.log("PASS: focused navigation safety and refresh regression checks");
@@ -133,3 +133,6 @@ console.log("PASS: textbook highlights and provenance disclosures");
 
 for(const phrase of ["id=\"bcsOfficialUpdates\"","https://bpsc.gov.bd/pages/psc-exams","সাধারণ বিসিএসের ধাপ:","বিশেষ বিসিএস এবং নতুন সংশোধিত বিজ্ঞপ্তিতে"]){assert.ok(html.includes(phrase),"Official BCS information missing: "+phrase)}
 console.log("PASS: official BPSC notice and applicability disclosures");
+
+assert.match(html,/id="eaDecision"/,"Accessible in-page decision dialog exists");
+assert.doesNotMatch(html,/\b(?:window\.)?confirm\("/,"Sandboxed practice does not rely on blocked native prompts");
