@@ -129,14 +129,14 @@ const path=require("node:path");
   if(!(await page.locator("#bcsLesson").innerText()).includes("পাঠ প্রস্তুতকারক"))throw Error("Textbook attribution missing");
   await page.locator("#bcsLessonQuiz").click();
   if(await page.locator("#quiz").evaluate(el=>el.classList.contains("hidden")))throw Error("Quiz did not open");
-  page.once("dialog",dialog=>dialog.dismiss());
   await page.locator('.mobile-nav a[href="#home"]').click();
+  await page.locator("#eaDecisionCancel").click();
   if(!(await page.locator("#quiz").isVisible()))throw Error("Cancelled Home navigation interrupted active quiz");
-  page.once("dialog",dialog=>dialog.dismiss());
   await page.locator('.mobile-nav a[href="#academy"]').click();
+  await page.locator("#eaDecisionCancel").click();
   if(!(await page.locator("#quiz").isVisible()))throw Error("Cancelled Academy navigation interrupted active quiz");
-  page.once("dialog",dialog=>dialog.dismiss());
   await page.locator("#portalBack").click();
+  await page.locator("#eaDecisionCancel").click();
   if(!(await page.locator("#quiz").isVisible()))throw Error("Cancelled Back navigation interrupted active quiz");
   if(!(await page.locator("#progress").innerText()).includes("1 / 15"))throw Error("Cancelled navigation reset question progress");
   for(let i=0;i<15;i++){
