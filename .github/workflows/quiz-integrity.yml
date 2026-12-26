@@ -27,6 +27,8 @@ jobs:
         run: node tests/embedded-flow.mjs
       - name: Learning pathways and independent progress
         run: node tests/learning-paths.mjs
+      - name: Premium in-app classroom and timed examination
+        run: node tests/premium-classroom.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
