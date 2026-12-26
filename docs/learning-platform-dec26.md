@@ -1,0 +1,16 @@
+# ExamArena BD — learning pathways, 26 December 2026
+
+Phase 1: live directory, free official source references, topic-level starter lessons and original diagnostic questions. Existing BCS course, job wizard, general mock, result history, and ShohojHub embedded layout retained. No production database writes or charge.
+
+- 63 bank directory records: Bangladesh Bank, 61 name entries from the April–June 2026 scheduled-bank register, and Sammilito Islami Bank PLC. Five predecessor names marked historical merger-related. Directory is not proof of job openings. Central/BSCS portal and bank registry linked; private bank notices require individual verification.
+- 61 UGC public university directory entries; admission-specific official links for the verified institutions only. BAU and eight participating agricultural universities use the 2026–27 ACAS shared examination, not separate fabricated past papers. UGC full directory (including private universities) linked.
+- Grades 1–12 and subject pathways (three stream choices for grades 9–12). NCTB official index links; grade 2 and HSC use the index. Individual books, edition, PDF availability and rights are not all verified. Original starter material is not represented as NCTB chapters. 
+- 13 language preparation tracks (IELTS Academic/General, TOEFL, PTE, JLPT N5–N1, DET, MUET, TOPIK, OET), official formats and prep references, A&N higher education. JLPT provider maintenance Dec 25; Japan Foundation resources used. No official scores awarded.
+- 17 distinct employment/career pathways in addition to bank directory. BPSC exam-specific notice overrides generic format. Existing BCS full chapter and quiz retained.
+- Target + stage isolated learner state, 1–365 days, optional date, 15–600 minutes/day, seven-day paging, daily completion, self-assessed practice score, retry trends. Stored in browser on this device only; no cross-device account synchronization. 
+- Original mini mocks use the available foundation questions, explicitly not actual historic papers or full exam coverage. Do not publish unauthorized textbooks or falsely label a generic practice bank historical.
+- Free starter and official source access; proposed BDT 300 job / 400 admission / 500 language. No credit tariff, payment or debit activated. Connect publisher content, account-level progress, moderation and verified treasury/provider checkout only after appropriate authorization, licensed or official materials, and sandbox end-to-end tests.
+
+Major sources: https://www.bb.org.bd/pub/quaterly/schbanksta/qtr_schbanksta_sep2026_tpge85.pdf#page=11 ; https://www.bb.org.bd/monetaryactivity/mps/mps_h1fy27.pdf#page=26 ; https://www.ugc.gov.bd/universities/public-universities ; https://acas.edu.bd/notice ; https://nctb.portal.gov.bd/site/page/feb268fc-564f-4d1b-a7c0-4cd7559ac93a/- ; https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf ; exam provider links in registry.
+
+Next: verify and catalogue individual curricula, rights/official release for past papers by exam year, write/review chapter-by-chapter lessons, expand subject coverage with qualified review, real audio & speaking/writing evaluation, instrument content/version provenance, authenticated per-learner progress, secure payment and entitlement ledger. No outcome/admission guarantee. 

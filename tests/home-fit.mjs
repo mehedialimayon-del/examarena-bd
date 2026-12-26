@@ -29,7 +29,7 @@ try {
    const home=async()=>{await f.locator('.mobile-nav a[href="#home"]').click();await f.locator('#eaHomeRescue').waitFor({state:'visible'});assert.equal(await f.locator('body').evaluate(()=>window.eaCurrentPortal()),null)};
    for(const key of ['jobs','private','admission','language','academic','madrasa','technical','defense','career','other']){
     await f.locator('#eaHomeRescue [data-ehr="'+key+'"]').click();
-    const expected=key==='jobs'?'eaJobWizard':'eaCategoryPage';
+    const expected=['jobs','private','admission','language','academic','defense','career'].includes(key)?'eaLearningPath':'eaCategoryPage';
     assert.equal(await f.locator('body').evaluate(()=>window.eaCurrentPortal()),expected);
     assert.equal(await f.locator('#'+expected).isVisible(),true);
     await home();
