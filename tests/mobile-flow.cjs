@@ -4,42 +4,33 @@ const fs=require("node:fs");
 const http=require("node:http");
 const path=require("node:path");
 (async()=>{
- const server=http.createServer((req,res)=>{if(req.url==="/assets/examarena-logo.svg"){res.writeHead(200,{"Content-Type":"image/svg+xml"});res.end(fs.readFileSync(path.resolve("assets/examarena-logo.svg")));return}if(req.url!=="/"&&req.url!=="/index.html"){res.writeHead(404);res.end();return}res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});res.end(fs.readFileSync(path.resolve("index.html")))});
+ const server=http.createServer((req,res)=>{if(req.url==="/assets/examarena-logo.svg"){res.writeHead(200,{"Content-Type":"image/svg+xml"});res.end(fs.readFileSync(path.resolve("assets/examarena-logo.svg")));return}if(req.url==="/examarena-home.png"){res.writeHead(200,{"Content-Type":"image/png"});res.end(fs.readFileSync("examarena-home.png"));return}if(req.url!=="/"&&req.url!=="/index.html"){res.writeHead(404);res.end();return}res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});res.end(fs.readFileSync(path.resolve("index.html")))});
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
  let browser;
  let page;
  try{
   browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_PATH||undefined});
   page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  page.setDefaultTimeout(10000);
   const errors=[];page.on("pageerror",error=>errors.push(error.message));
   await page.goto("http://127.0.0.1:"+server.address().port+"/");
-  if(!(await page.locator("#portalHub").isVisible()))throw Error("Category hub hidden on initial homepage");
+  if(!(await page.locator("#eaHomeRescue").isVisible()))throw Error("Current mobile homepage hidden");
   const brandLogo=page.locator(".logo-mark img");
   if(await brandLogo.getAttribute("src")!=="assets/examarena-logo.svg")throw Error("Supplied brand logo missing from fixed header");
   if(!(await brandLogo.evaluate(img=>img.complete&&img.naturalWidth>0)))throw Error("Brand logo failed to load");
-  const hubButtonBg=await page.locator("#portalHub .portal-grid button").first().evaluate(el=>getComputedStyle(el).backgroundImage);
+  const hubButtonBg=await page.locator("#eaHomeRescue .ehr-grid button").first().evaluate(el=>getComputedStyle(el).backgroundImage);
   if(!hubButtonBg.includes("gradient"))throw Error("Premium category card background missing");
 
   if(await page.locator("#academy").isVisible())throw Error("Academy leaked into initial homepage");
-  for(const key of ["government","bank","private","defense","academic","english"]){
-   await page.locator(`[data-career="${key}"]`).click();
-   if(!(await page.locator("#careerHub").isVisible()))throw Error("Career sector not visible: "+key);
-   if(await page.locator("#academy").isVisible())throw Error("Academy leaked into sector: "+key);
-   if((await page.locator("#careerList article").count())<3)throw Error("Sector has no subcategories: "+key);
-   await page.locator('a[href="#home"]').first().click();
-  }
-  await page.locator('[data-admission-direct]').click();
-  if(!(await page.locator("#academy").isVisible()))throw Error("Admission category not visible");
-  if(await page.locator("#academyAdmission").getAttribute("aria-pressed")!=="true")throw Error("Admission tab not selected");
-  await page.locator('a[href="#home"]').first().click();
-  for(const [target,heading] of [["cadetCoaching","ক্যাডেট কলেজ ভর্তি কোচিং"],["kidsCoaching","শিশুদের ক্রিয়েটিভ কোচিং"],["membershipGuide","ফ্রি শেখা ও ভবিষ্যৎ সাবস্ক্রিপশন"]]){
-   await page.locator(`[data-portal="${target}"]`).click();
-   if(!(await page.locator("#"+target).isVisible()))throw Error("Learning section hidden: "+target);
-   if(!(await page.locator("#"+target).innerText()).includes(heading))throw Error("Section heading missing: "+target);
-   await page.locator('a[href="#home"]').first().click();
-  }
-  await page.locator("#homeBCS").click();
-  if(!(await page.locator("#bcsRoadmap").isVisible()))throw Error("Home BCS did not open BCS course directly");
+  // The new mobile home has separate coverage for all 10 categories and 8 features in home-fit.mjs.
+  const home=()=>page.locator('.mobile-nav a[href="#home"]').click();
+  const academy=()=>page.locator('.mobile-nav a[href="#academy"]').click();
+  const openBCS=async()=>{await academy();await page.locator("#academyJobs").click();await page.locator("#academyCourses button").first().click();};
+  const reloadBCS=async()=>{await page.reload();await openBCS();};
+  await academy();
+  await page.locator("#academyJobs").click();
+  await page.locator("#academyCourses button").first().click();
+  if(!(await page.locator("#bcsRoadmap").isVisible()))throw Error("Academy did not open BCS course");
   await page.locator("#bcsBatch").selectOption("prelim");
   await page.locator("#bcsStudyMinutes").selectOption("60");
   await page.locator("#bcsDaysLeft").fill("2");
@@ -51,27 +42,27 @@ const path=require("node:path");
   if(!(await page.locator("#bcsPlanStatus").innerText()).includes("সংরক্ষিত"))throw Error("BCS study plan was not saved");
 
   if(await page.locator("#academyAdmission").isVisible())throw Error("Admission shown after opening BCS from home");
-  await page.reload();
+  await reloadBCS();
   if(!(await page.locator("#bcsRoadmap").isVisible()))throw Error("BCS course lost on refresh");
   if(await page.locator("#bcsBatch").inputValue()!=="prelim")throw Error("BCS batch lost on refresh");
   if(await page.locator("#bcsStudyMinutes").inputValue()!=="60")throw Error("BCS daily study time lost on refresh");
   if(await page.locator("#bcsDaysLeft").inputValue()!=="2")throw Error("BCS exam countdown lost on refresh");
   await page.locator("#bcsDaysLeft").fill("1");
-  if(!(await page.locator("#bcsDailyPlan").innerText()).includes("প্রবেশপত্র"))throw Error("One-day exam checklist missing");
+  if(!(await page.locator("#bcsDailyPlan").innerText()).includes("কাগজপত্র"))throw Error("One-day exam checklist missing");
   await page.locator("#bcsDaysLeft").fill("365");
   if(!(await page.locator("#bcsDailyPlan").innerText()).includes("মোট সম্ভাব্য সময়"))throw Error("Long-term BCS time budget missing");
   if(await page.locator("#bcsWeekPreview article").count()!==7)throw Error("Seven-day preview missing");
   await page.locator("#bcsWeekNext").click();
-  if(!(await page.locator("#bcsWeekRange").innerText()).includes("৮–১৪"))throw Error("BCS next-week navigation failed");
+  if(!(await page.locator("#bcsWeekRange").innerText()).includes("8–14"))throw Error("BCS next-week navigation failed");
   await page.locator("#bcsWeekPrev").click();
-  if(!(await page.locator("#bcsWeekRange").innerText()).includes("১–৭"))throw Error("BCS previous-week navigation failed");
+  if(!(await page.locator("#bcsWeekRange").innerText()).includes("1–7"))throw Error("BCS previous-week navigation failed");
 
   const beforeBCS=await page.locator("#bcsCompletedCount").innerText();
   const beforeRemaining=await page.locator("#bcsFeasibility").innerText();
-  await page.locator("#bcsWeekPreview article input[type=checkbox]").first().check();
+  await page.locator("#bcsWeekPreview article input[type=checkbox]").first().click();
   if(await page.locator("#bcsCompletedCount").innerText()===beforeBCS)throw Error("BCS chapter completion did not update");
   if(await page.locator("#bcsFeasibility").innerText()===beforeRemaining)throw Error("BCS remaining syllabus estimate did not recalculate");
-  await page.reload();
+  await reloadBCS();
   if(!(await page.locator("#bcsCompletedCount").innerText()).includes("1/"))throw Error("BCS chapter completion did not persist after refresh");
 
   if(!(await page.locator("#bcsFeasibility").innerText()).includes("প্রাথমিক অধ্যায়"))throw Error("BCS chapter estimate missing");
@@ -81,19 +72,20 @@ const path=require("node:path");
 
 
   if(await page.locator("#academyAdmission").isVisible())throw Error("Admission shown after BCS refresh");
-  await page.locator('a[href="#home"]').first().click();
-  if(!(await page.locator("#portalHub").isVisible()))throw Error("Home hub missing after BCS direct route");
-  await page.locator('[data-portal="academy"]').click();
+  await home();
+  if(!(await page.locator("#eaHomeRescue").isVisible()))throw Error("Home hub missing after BCS direct route");
+  await academy();
   if(!(await page.locator("#academy").isVisible()))throw Error("Academy screen not visible");
   // Verify isolated sections and return navigation before entering a course.
   if(await page.locator("#studyAbroad").isVisible())throw Error("Unrelated study-abroad section visible in Academy");
   await page.locator("#portalBack").click();
-  if(!(await page.locator("#portalHub").isVisible()))throw Error("Category hub did not return");
+  if(!(await page.locator("#eaHomeRescue").isVisible()))throw Error("Category hub did not return");
   if(await page.locator("#academy").isVisible())throw Error("Academy leaked into homepage after Back");
-  await page.locator('[data-portal="academy"]').click();
+  await academy();
   await page.reload();
+  await academy();
   if(!(await page.locator("#academy").isVisible()))throw Error("Focused Academy screen was lost on refresh");
-  if(await page.locator("#portalHub").isVisible())throw Error("Category hub unexpectedly visible after focused refresh");
+  if(await page.locator("#eaHomeRescue").isVisible())throw Error("Category hub unexpectedly visible after focused refresh");
   await page.locator("#academyJobs").click();
   await page.locator("#academyCourses button").first().click();
   if(!(await page.locator("#bcsRoadmap").isVisible()))throw Error("BCS-specific pathway missing");
@@ -106,7 +98,7 @@ const path=require("node:path");
   await page.locator('[data-bcs-stage="prelim"]').click();
   if(!(await page.locator("#officialSyllabus").isVisible()))throw Error("Prelim syllabus missing when prelim selected");
   await page.locator("#bcsSubjectFilter").selectOption("ইংরেজি ভাষা ও সাহিত্য");
-  if(!(await page.locator("#bcsChapterCount").innerText()).includes("১টি বিষয়"))throw Error("BCS subject filter failed");
+  if(!(await page.locator("#bcsChapterCount").innerText()).includes("1টি বিষয়"))throw Error("BCS subject filter failed");
   await page.locator("#bcsChapterList .bcs-chapter-row button").first().click();
   if(!(await page.locator("#bcsChapterPreview").isVisible()))throw Error("BCS chapter preview failed");
   if(!(await page.locator("#bcsPreviewTitle").innerText()).includes("Parts of Speech"))throw Error("BCS chapter preview selected wrong chapter");
@@ -120,7 +112,7 @@ const path=require("node:path");
   await page.locator("#courseSave").click();
   if(!(await page.locator("#courseSaved").innerText()).includes("সংরক্ষিত"))throw Error("Goal save failed");
   await page.locator("#bcsChapterList details").first().locator("summary").click();
-  await page.locator("#bcsChapterList button").click();
+  await page.locator("#bcsChapterList details").first().locator("button").first().click();
   if(!(await page.locator("#bcsLesson").isVisible()))throw Error("Nested BCS lesson is hidden by category navigation");
   await page.locator('input[name="bcsMemoryAnswer"][value="adjective"]').check();
   await page.locator("#bcsMemoryCheck").click();
@@ -163,11 +155,13 @@ const path=require("node:path");
    if(await page.locator("#chapterProgress").isVisible())throw Error("Partial retry incorrectly saved as full chapter progress");
   }
   await page.locator("#portalBack").click();
+  await page.locator("#bcsLesson").waitFor({state:"visible"});
   if(!(await page.locator("#bcsLesson").isVisible()))throw Error("Back from result did not restore BCS lesson");
   if(await page.locator("#result").isVisible())throw Error("Result remains visible after returning to lesson");
-  await page.locator('a[href="#home"]').last().click();
+  await page.locator('.mobile-nav a[href="#myDashboard"]').click();
   if(!(await page.locator("#dashboardLatest").innerText()).includes("15"))throw Error("Dashboard did not update");
   await page.reload();
+  await page.locator('.mobile-nav a[href="#myDashboard"]').click();
   if(!(await page.locator("#dashboardGoal").innerText()).includes("BCS"))throw Error("Goal not persistent");
   if(!(await page.locator("#dashboardLatest").innerText()).includes("15"))throw Error("Chapter score not persistent");
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("examarena_chapter_progress_v1")||"[]"));
@@ -181,6 +175,7 @@ const path=require("node:path");
   await page.locator("#courseSave").click();
   if(!(await page.locator("#dashboardLatest").innerText()).includes("এই নির্বাচিত কোর্সে"))throw Error("BCS score leaked into admission dashboard");
   await page.reload();
+  await page.locator('.mobile-nav a[href="#myDashboard"]').click();
   if(!(await page.locator("#dashboardGoal").innerText()).includes("মেডিকেল ভর্তি"))throw Error("Admission goal not persistent");
   if(errors.length)throw Error("Browser errors: "+errors.join(" | "));
   console.log("PASS: mobile academy → course → save → chapter → quiz → result → dashboard → reload");

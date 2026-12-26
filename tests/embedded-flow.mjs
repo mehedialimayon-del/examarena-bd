@@ -15,6 +15,7 @@ for (const width of [390,320,768]){
  await f.locator('#quit').click();await f.locator('#eaDecisionConfirm').click();await f.locator('#mock').waitFor({state:'visible'});assert.equal(await f.locator('#quiz').isVisible(),false);
  await f.locator('#mock').click();for(let i=0;i<10;i++){await f.locator('#options button').first().click();await f.locator('#next').click()}
  await f.locator('#result').waitFor({state:'visible'});assert.match(await f.locator('#score').innerText(),/\/10/);
+ await f.locator('#portalBack').click();await f.locator('#mock').waitFor({state:'visible'});assert.equal(await f.locator('#quiz').isVisible(),false);assert.equal(await f.locator('#result').isVisible(),false);
  await f.locator('[data-ehr-open="historyArea"]:visible,[data-ea-open="historyArea"]:visible,[data-portal="historyArea"]:visible,a[href="#historyArea"]:visible').first().click();
  await f.locator('#history').getByText(/ফ্রি মক টেস্ট/).waitFor();await f.locator('#export').click();await f.locator('#eaDecision').waitFor({state:'visible'});assert.match(await f.locator('#eaDecisionCsv').inputValue(),/"Date","Exam","Score","Total","Percentage"/);await f.locator('#eaDecisionConfirm').click();
  await f.locator('#clear').click();await f.locator('#eaDecisionCancel').click();assert.match(await f.locator('#history').innerText(),/ফ্রি মক টেস্ট/);
