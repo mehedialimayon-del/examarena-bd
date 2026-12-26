@@ -1,0 +1,7 @@
+# IELTS Academic Writing classroom increment — 26 Dec 2026
+
+Official reference: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing ; https://ielts.org/take-a-test/preparation-resources/writing-test-resources . Academic Writing has two tasks within 60 minutes, recommended split 20/40 minutes, minimum lengths 150/250 words, Task 2 weighted twice. The four assessment areas are represented as a self-review checklist, not an estimated band.
+
+Eight original learning chapters cover format, data trends, comparative figures, processes/maps, prompt analysis, arguments, language and final review. 24 original MCQs have explanatory answers; each of eight writing exercises has a distinct fictional-data or essay prompt, local in-page word count, and a review guide. Drafts are not uploaded or persisted; leaving the page discards the draft, as shown to the learner. No official prompt or answer script copied, no official examiner score, no claim of complete IELTS coverage or admissions outcomes. Existing reading, BCS, shell, data and local learner score mechanisms are unchanged. These free practice materials are not paid coaching, and no production data or credit is created.
+
+Test: eight original chapters and 24 answer checks, eight tasks, all chapter navigation at 390px, draft word counts, self-review, MCQ and plan inclusion at 320/360/390/412/768/1440 widths, reading regression. Retain the quiz integrity pipeline.
