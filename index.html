@@ -1776,7 +1776,7 @@ root.addEventListener('click',e=>{
  else if(act==='topic'&&track&&courseTopics(track)[Number(v)])renderTopic(courseTopics(track)[Number(v)]);
  else if(act==='backcourse'&&track)renderCourse(track,stage);
  else if(act==='days'){document.getElementById('ealpDate').value='';document.getElementById('ealpDays').value=v;}
- else if(act==='saveplan'){const days=Number(document.getElementById('ealpDays').value),minutes=Number(document.getElementById('ealpMinutes').value),date=document.getElementById('ealpDate').value,msg=document.getElementById('ealpPlanStatus');if(!Number.isInteger(days)||days<1||days>365||!Number.isInteger(minutes)||minutes<15||minutes>600||(date&&dayCount(date)!==days)){msg.textContent='সঠিক ভবিষ্যৎ তারিখ/১–৩৬৫ দিন এবং ১৫–৬০০ মিনিট দিন।';return;}const st=state();if(st.days!==days||st.date!==date||st.minutes!==minutes)st.done={};Object.assign(st,{days,minutes,date});msg.textContent=persist()?'পরিকল্পনা সংরক্ষিত হয়েছে।':'এই ডিভাইসে সংরক্ষণ সম্ভব নয়।';planPage=0;renderPlan();}
+ else if(act==='saveplan'){const days=Number(document.getElementById('ealpDays').value),minutes=Number(document.getElementById('ealpMinutes').value),date=document.getElementById('ealpDate').value,msg=document.getElementById('ealpPlanStatus'),st=state(),remaining=date?dayCount(date):null,sameWindow=date===st.date&&days===st.days;if(!Number.isInteger(days)||days<1||days>365||!Number.isInteger(minutes)||minutes<15||minutes>600||(date&&(!remaining||remaining<1||(!sameWindow&&remaining!==days)))){msg.textContent='সঠিক ভবিষ্যৎ তারিখ/১–৩৬৫ দিন এবং ১৫–৬০০ মিনিট দিন।';return;}if(!sameWindow)st.done={};Object.assign(st,{days,minutes,date});msg.textContent=persist()?'পরিকল্পনা সংরক্ষিত হয়েছে।':'এই ডিভাইসে সংরক্ষণ সম্ভব নয়।';const today=planToday(st);planPage=today?Math.floor((today-1)/7):0;renderPlan();}
  else if(act==='prevplan'){planPage=Math.max(0,planPage-1);renderPlan();}
  else if(act==='nextplan'){planPage=Math.min(Math.ceil(state().days/7)-1,planPage+1);renderPlan();}
  else if(act==='mock'){chapterIndex=-1;topic='__mock__';attempt={i:0,correct:0,answers:[]};showQuiz();}
@@ -1800,6 +1800,6 @@ if(params.get('shell')==='shohojhub'&&window.parent!==window){
 if(requested&&portalCurrent!=='eaLearningPath'){
  if(Object.hasOwn(categories,requested))baseMenu(requested);else if(Object.hasOwn(courseDestinations,requested)){const [cat,id,t]=courseDestinations[requested],c=courses.get(id);if(c){baseMenu(cat);renderCourse(c);if(t)renderTopic(t)}}
 }
-window.eaLearningRelease='agri-plan-dec27';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
+window.eaLearningRelease='agri-plan-dec27-stable';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
 })();
 </script></body></html>
