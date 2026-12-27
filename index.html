@@ -1742,6 +1742,38 @@ const seniorWritten={
  'ব্যবসায়িক পরিমাণগত দক্ষতা':[['বাস্তব ব্যবসার অঙ্ক','এক বিক্রেতার স্থায়ী খরচ ৪০০ টাকা, প্রতি পণ্যের পরিবর্তনশীল খরচ ৩০ ও দাম ৫০ টাকা। break-even কত পণ্য? ৩৫টি বিক্রি করলে লাভ কত?','প্রতি একক contribution ২০। break-even=৪০০/২০=২০ একক। ৩৫টির contribution ৭০০; লাভ ৭০০−৪০০=৩০০ টাকা।']],
  'মানবিক পরিমাণগত দক্ষতা':[['জনসংখ্যা ও শতাংশ','এক এলাকায় ১২০০ থেকে ১৫০০ জন জনসংখ্যা হয়েছে। ক্ষেত্রফল ৫ বর্গকিমি। বৃদ্ধি শতাংশ ও বর্তমান ঘনত্ব বের করো।','বৃদ্ধি ৩০০ জন। ৩০০/১২০০×১০০=২৫%। নতুন ঘনত্ব ১৫০০/৫=৩০০ জন/বর্গকিমি।']]
 };
+// Original practical simulations. References are year-specific, never official future-paper claims.
+const practicalSources={
+ ssc:'https://www.dhakaeducationboard.gov.bd/data/20260523084615794391.pdf#page=1',
+ ssc2027:'https://www.dhakaeducationboard.gov.bd/data/20261017143905194893.pdf#page=4',
+ hsc:'https://dhakaeducationboard.gov.bd/data/20160908175435493588.pdf#page=7',
+ hsc2025:'https://dhakaeducationboard.gov.bd/data/20250818170210690173.pdf#page=20',
+ hsc2027:'https://www.dhakaeducationboard.gov.bd/data/20261210125449271001.pdf#page=1'
+};
+const P=(name,formula,instruction,xs,ys,conclusion,viva,answer,kind='line')=>({name,formula,instruction,xs,ys,conclusion,viva,answer,kind});
+const seniorPractical={
+ 'উচ্চতর গণিত':[
+ P('সরলরেখার লেখচিত্র','y = 2x − 1','প্রতিটি x-এর জন্য y গণনা করে ঘরে লিখুন। খাতায় বিন্দু বসিয়ে রেখা টানুন।',[-2,-1,0,1,2],[-5,-3,-1,1,3],'ঢাল ২; y-অক্ষকে −১-এ ছেদ করে।','ঢাল ধনাত্মক হলে রেখার কী পরিবর্তন?','x বাড়লে y বাড়ে।'),
+ P('দ্বিঘাত ফাংশন','y = x² − 4','মান নির্ণয় করুন এবং অক্ষের সঙ্গে ছেদবিন্দু চিহ্নিত করুন।',[-2,-1,0,1,2],[0,-3,-4,-3,0],'অক্ষদ্বয় বরাবর ছেদ: (−২,০), (২,০), (০,−৪)। পরাবৃত্ত ওপরের দিকে খোলে।','প্রতিসাম্য অক্ষ কোনটি?','x = 0।','curve'),
+ P('সূচকীয় ফাংশন','y = 2ˣ','ঋণাত্মক x-এর ক্ষেত্রে দশমিক বা ভগ্নাংশ ব্যবহার করুন।',[-2,-1,0,1,2],[0.25,0.5,1,2,4],'গ্রাফ ক্রমবর্ধমান; y সর্বদা ধনাত্মক এবং (০,১) বিন্দু দিয়ে যায়।','y=0 কি কোনো বাস্তব x-এ সম্ভব?','না।','curve'),
+ P('ত্রিভুজের নির্মাণ ও ক্ষেত্রফল','A(0,0), B(6,0), C(2,4)','AB, C থেকে AB-এর লম্ব উচ্চতা এবং ক্ষেত্রফল বের করুন।',[1,2,3],[6,4,12],'ভূমি ৬, উচ্চতা ৪, ক্ষেত্রফল ১২ বর্গ একক।','C-এর x স্থানাঙ্ক পাল্টালে একই উচ্চতায় ক্ষেত্রফল বদলাবে?','না, ভূমি অপরিবর্তিত হলে।','none')
+ ],
+ 'উচ্চতর গণিত ১ম পত্র':[
+ P('ম্যাট্রিক্সে সহসমীকরণ','2x+y=7; x−y=2','নির্ণায়ক, x, y বের করুন। A=[[2,1],[1,−1]]।',[1,2,3],[-3,3,1],'det(A)=−৩। x=৩, y=১; উভয় সমীকরণে বসিয়ে যাচাই।','det(A)=0 হলে inverse থাকে?','না।','none'),
+ P('বৃত্তের ওপরের অর্ধ','x² + y² = 25, y ≥ 0','প্রদত্ত x-এর জন্য ধনাত্মক বর্গমূল নিন; গ্রাফ আঁকুন।',[-5,-3,0,3,5],[0,4,5,4,0],'কেন্দ্র (০,০), ব্যাসার্ধ ৫; ওপরের অর্ধবৃত্ত।','(০,−৫) কি পূর্ণ বৃত্তের বিন্দু?','হ্যাঁ, কিন্তু ওপরের অর্ধে নয়।','curve'),
+ P('পরিবর্তনের হার','y=x²; dy/dx=2x','প্রদত্ত x-তে স্পর্শকের ঢাল বের করুন।',[-2,-1,0,1,2],[-4,-2,0,2,4],'ঢালের গ্রাফ y=2x; মূল ফাংশনের x=0-তে ঢাল শূন্য।','x=−2-তে ঢাল ঋণাত্মক কেন?','বক্ররেখা সেখানে x বৃদ্ধির সঙ্গে হ্রাস পাচ্ছে।'),
+ P('যোগজীকরণে ক্ষেত্রফল','A(b)=∫₀ᵇ 2x dx = b²','b পরিবর্তনে সঞ্চিত ক্ষেত্রফল বের করুন।',[0,1,2,3,4],[0,1,4,9,16],'ক্ষেত্রফল বর্গ হারে বাড়ে; b=4-তে ১৬ বর্গ একক।','b দ্বিগুণ করলে ক্ষেত্রফল কত গুণ?','৪ গুণ।','curve')
+ ],
+ 'উচ্চতর গণিত ২য় পত্র':[
+ P('অসাম্যের সীমানা','x+y=6, x≥0, y≥0','সীমারেখায় y নির্ণয় করুন; খাতায় x+y≤6 অঞ্চলের ছায়া দিন।',[0,1,2,3,6],[6,5,4,3,0],'প্রথম চতুর্ভাগে গ্রহণযোগ্য ত্রিভুজের শীর্ষ (০,০), (৬,০), (০,৬)।','(৪,৪) গ্রহণযোগ্য?','না, যোগফল ৮।'),
+ P('পরাবৃত্তের লেখচিত্র','y = x²/4','x-এর মান থেকে y নির্ণয় ও গ্রাফ আঁকুন।',[-4,-2,0,2,4],[4,1,0,1,4],'x²=4y, শীর্ষ (০,০), ফোকাস (০,১)।','প্রতিসাম্য অক্ষ কোনটি?','y-অক্ষ।','curve'),
+ P('সমত্বরণের গতি','s = 3t + t² (মিটার)','t=০ থেকে ৪ সেকেন্ড পর্যন্ত প্রতি সেকেন্ডে সরণ নির্ণয় করুন।',[0,1,2,3,4],[0,4,10,18,28],'প্রাথমিক বেগ ৩ m/s, ত্বরণ ২ m/s²। দূরত্ব-সময় গ্রাফের ঢাল বাড়ে।','t=4-তে বেগ কত?','১১ m/s।','curve'),
+ P('সম্ভাবনার সঞ্চিত মান','সুষম ছক্কা: P(X≤k)=k/6','k-এর প্রতিটি মানে সম্ভাবনার দশমিক বা ভগ্নাংশ লিখুন।',[0,1,2,3,4,5,6],[0,1/6,2/6,3/6,4/6,5/6,1],'সঞ্চিত সম্ভাবনা ০ থেকে ১ পর্যন্ত বাড়ে; পূর্ণ ফলসমষ্টিতে ১।','P(X≤3) কত?','১/২।','points')
+ ]
+};
+function practicalNumber(raw){const a=String(raw??'').trim().replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/−/g,'-');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(a))return null;const [x,y='1']=a.split('/').map(Number);const n=x/y;return Number.isFinite(n)?n:null;}
+function practicalScore(expected,raw){return expected.map((y,i)=>{const n=practicalNumber(raw[i]);return n!==null&&Math.abs(n-y)<=0.001;});}
+
 const seniorSources={ssc:'https://nctb.portal.gov.bd/pages/static-pages/6922dce3933eb65569e12972',hsc:'https://nctb.portal.gov.bd/site/files/e977a7e5-be01-4c42-99ac-bc966d334ae7',hscNotices:'https://dhakaeducationboard.gov.bd/index.php/site/product/hsccorner'};
 
 const readingCourse=[
@@ -1974,6 +2006,7 @@ function renderLastNight(){
 function renderTopic(t){
  closeClock();topic=t;chapterIndex=-1;attempt=null;let lesson=lessonFor(track,t),chapters=chaptersFor(track,t),html=head(track.name+' · '+t,'বুঝে পড়ুন, উদাহরণ দেখুন, তারপর পরীক্ষা দিন')+button('backcourse','← প্রস্তুতি কেন্দ্রে ফিরুন');
  if(seniorBook(track,t).length){const book=seniorBook(track,t),st=state(),prior=st.scores?.['__senior_math_mock__:'+t],known=book.filter((_,i)=>st.scores?.[t+'#'+i]?.total>0).length;html+=box('নিজস্ব অধ্যায়ভিত্তিক পরীক্ষা',note(bn(book.length)+' অধ্যায়; নিজে পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length)+'। এটি পূর্ণ সরকারি লিখিত/ব্যবহারিক পরীক্ষা নয়।')+button('senior-mock',bn(book.length*2)+' প্রশ্নের মক শুরু করুন',bn(book.length*2)+' মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+link(track.grade<=10?seniorSources.ssc:seniorSources.hsc,'সরকারি শিক্ষাক্রমের তথ্য')+box('লিখিত অনুশীলন · নিজে যাচাই',grid((seniorWritten[t]||[]).map(([label],i)=>button('senior-written:'+i,label,'খাতায় সমাধান / এখানে লিখুন')).join(''))));}
+ if(seniorBook(track,t).length)html+=practicalPanel(t);
  if(track.grade&&t==='গণিত'&&primaryMathBook(track.grade).length){const book=primaryMathBook(track.grade),st=state(),known=book.filter((_,i)=>st.scores?.['গণিত#'+i]?.total>0).length,prior=st.scores?.__primary_math_mock__;html+=box('অধ্যায়ের প্রস্তুতি ও মক',note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length)+'।')+button('primary-mock',bn(book.length*2)+' প্রশ্নের মক শুরু করুন')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+(track.grade<=5?link(primaryMathSource,'দক্ষতা নির্দেশক ও সূত্র'):link(track.url||middleMathSource,'NCTB পাঠ্যপুস্তকের তথ্য')));}
  if(chapters.length){const st=state(),chapterButton=(ch,i)=>button('chapter:'+i,bn(i+1)+'. '+ch.title,st.scores?.[t+'#'+i]?'স্কোর '+bn(Math.round(st.scores[t+'#'+i].correct/st.scores[t+'#'+i].total*100))+'%':'ব্যাখ্যা ও অনুশীলন');
   if(track.id==='bcs'&&t==='গণিত'){
@@ -2019,6 +2052,22 @@ function primaryMathBook(grade){return grade===1?firstGrade:primaryMath[grade]||
 function makePrimaryMock(grade){return makeSchoolMock(primaryMathBook(grade));}
 function makeSchoolMock(book){return shuffled(book.flatMap((ch,i)=>shuffled(ch.questions).slice(0,2).map(q=>{const order=shuffled(q[1].map((_,n)=>n));return [q[0],order.map(n=>q[1][n]),order.indexOf(q[2]),q[3],i];})));}
 function primaryMathResults(qs,answers){return Object.fromEntries([...new Set(qs.map(q=>q[4]))].map(ch=>{const indices=qs.map((q,i)=>q[4]===ch?i:-1).filter(i=>i>=0);return [ch,{correct:indices.filter(i=>answers[i]===qs[i][2]).length,total:indices.length}];}));}
+function practicalPlot(p){
+ if(p.kind==='none')return '';
+ const xMin=Math.min(0,...p.xs)-.5,xMax=Math.max(0,...p.xs)+.5,yMin=Math.min(0,...p.ys)-.5,yMax=Math.max(0,...p.ys)+.5;
+ const x=v=>30+(v-xMin)/(xMax-xMin)*260,y=v=>185-(v-yMin)/(yMax-yMin)*155;
+ const pts=p.xs.map((v,i)=>[x(v),y(p.ys[i])]),line=p.kind==='line'?'<polyline points="'+pts.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#ffad3d" stroke-width="2"/>':'';
+ return '<svg viewBox="0 0 320 215" role="img" aria-label="সঠিক বিন্দুগুলোর লেখচিত্র" style="background:#0a1d31;border-radius:14px;width:100%;max-width:480px;display:block;margin:8px auto"><path d="M30 '+y(0)+'H290 M'+x(0)+' 30V185" stroke="#adc7e5" fill="none"/><text x="297" y="'+(y(0)+4)+'" fill="#fff" font-size="10">x</text><text x="'+(x(0)+4)+'" y="18" fill="#fff" font-size="10">y</text>'+line+pts.map(([a,b],i)=>'<circle cx="'+a+'" cy="'+b+'" r="3.5" fill="#ffbe50"/><text x="'+a+'" y="'+(b-8)+'" font-size="9" text-anchor="middle" fill="#fff">'+esc('('+p.xs[i]+', '+Number(p.ys[i].toFixed(3))+')')+'</text>').join('')+'</svg>'+note('গ্রাফে সঠিক বিন্দুগুলো দেখানো হয়েছে; মসৃণ বক্ররেখা বা কাগজে নির্মাণ নিজে সম্পূর্ণ করুন।');
+}
+let practicalIndex=-1;
+function practicalPanel(t){const list=seniorPractical[t];if(!list)return '';const ssc=track.grade<=10;return box('ব্যবহারিক গণিত · ডিজিটাল ল্যাব',note('পরিকল্পনা, হিসাব, গ্রাফ ও ভাইভা অনুশীলন। নিজের সংখ্যাগত ফল সঙ্গে সঙ্গে যাচাই করুন। বাস্তব বোর্ডের ব্যবহারিক পরীক্ষা নয়।')+note(ssc?'২০২৬ SSC নির্দেশিকায় দুটি কার্যক্রম ও মৌখিক পরীক্ষা। ২০২৭ নিয়মিত সিলেবাস আলাদা; পূর্ণ যাচাই বাকি।':'পুরনো বোর্ডের ব্যবহারিক কাঠামোকে অনুশীলনের ভিত্তি করা হয়েছে; ২০২৭ চূড়ান্ত নির্দেশিকা যাচাই বাকি।')+grid(list.map((p,i)=>button('senior-practical:'+i,p.name,'স্বাধীন অনুশীলন')).join(''))+link(ssc?practicalSources.ssc:practicalSources.hsc2025,ssc?'SSC ২০২৬ ব্যবহারিক নির্দেশিকা':'HSC ২০২৫ ব্যবহারিক নমুনা কাঠামো')+link(ssc?practicalSources.ssc2027:practicalSources.hsc2027,'২০২৭ পরীক্ষার বোর্ড বিজ্ঞপ্তি'));}
+function renderSeniorPractical(i){
+ const p=seniorPractical[topic]?.[i];if(!p||!seniorBook(track,topic).length)return;
+ closeClock();attempt=null;chapterIndex=-1;practicalIndex=i;
+ pane.innerHTML=head(topic+' · ব্যবহারিক ল্যাব',p.name)+button('backtopic','← গণিতের সব অধ্যায়')+box('পরিকল্পনা ও সূত্র',note(p.formula)+note(p.instruction))+box('মান নির্ণয়', '<div class="ealp-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+p.xs.map((v,j)=>'<label style="display:block;padding:8px;color:#fff">'+(p.kind==='none'?'ধাপ '+bn(j+1):'x = '+v)+'<input data-practical-value="'+j+'" type="text" inputmode="text" maxlength="24" autocomplete="off" style="box-sizing:border-box;width:100%;background:#10263b;color:#fff;border:1px solid #63849e;border-radius:8px;padding:8px;font:inherit" placeholder="মান"></label>').join('')+'</div>'+button('practical-check','ফল যাচাই করুন')+'<div aria-live="polite" id="ealpPracticalFeedback"></div>')+box('নিজের ব্যবহারিক খাতা ও ভাইভা',note('কাগজে সূত্র, ধাপ, চিত্র বা বিশ্লেষণ এবং ব্যাখ্যা লিখুন।')+'<details><summary>মৌখিক প্রশ্ন ও উত্তর</summary><p>'+esc(p.viva)+'</p><details><summary>উত্তর দেখুন</summary><p>'+esc(p.answer)+'</p></details></details>'+note('শুধু সংখ্যাগত অংশ স্বয়ংক্রিয়ভাবে যাচাই হয়। নিজের খাতা, নির্মাণ ও মৌখিক উত্তর শিক্ষক বা নিজে যাচাই করুন; কোনো সরকারি নম্বর নয়।'));open();
+}
+function checkSeniorPractical(){const p=seniorPractical[topic]?.[practicalIndex],feedback=document.getElementById('ealpPracticalFeedback');if(!p||!feedback||!seniorBook(track,topic).length)return;const fields=[...pane.querySelectorAll('[data-practical-value]')],raw=fields.map(el=>el.value),results=practicalScore(p.ys,raw),correct=results.filter(Boolean).length;fields.forEach((el,i)=>{el.setAttribute('aria-invalid',String(!results[i]));el.style.borderColor=results[i]?'#29d786':'#ff8379';});feedback.innerHTML=note('সঠিক মান '+bn(correct)+' / '+bn(results.length)+'। '+(correct===results.length?'সব মান মিলেছে!':'লাল ঘর আবার হিসাব করুন।'))+'<details><summary>সঠিক মান ও ব্যাখ্যা দেখুন</summary><p>'+esc(p.ys.map(v=>Number(v.toFixed(3))).join(', '))+'</p>'+practicalPlot(p)+note(p.conclusion)+'</details>';}
+
 function renderSeniorWritten(i){const exercise=seniorWritten[topic]?.[i];if(!seniorBook(track,topic).length||!exercise)return;closeClock();attempt=null;chapterIndex=-1;pane.innerHTML=head(topic+' · লিখিত অনুশীলন',exercise[0])+button('backtopic','← গণিতের সব অধ্যায়')+box('প্রশ্ন',note(exercise[1])+'<label for="ealpSeniorDraft">নিজের ধাপ লিখুন (ঐচ্ছিক)</label><textarea id="ealpSeniorDraft" rows="7" maxlength="12000" style="box-sizing:border-box;width:100%;background:#10263b;color:#fff;border:1px solid #63849e;border-radius:12px;padding:12px;font:inherit"></textarea>'+note('খসড়া এই পৃষ্ঠায় থাকে, বাইরে সংরক্ষিত বা মূল্যায়িত হয় না।')+'<details><summary>সমাধান ও নিজের ধাপ যাচাই</summary><p>'+esc(exercise[2])+'</p>'+note('নিজস্ব সমাধান নির্দেশিকা, সরকারি লিখিত নম্বর নয়।')+'</details>');open();}
 function startSeniorMathMock(t){const book=seniorBook(track,t);if(!book.length)return;closeClock();seniorMockTopic=t;topic='__senior_math_mock__';chapterIndex=-1;const list=makeSchoolMock(book);attempt={i:0,correct:0,answers:[],list,deadline:Date.now()+list.length*60000};showQuiz();}
 function seniorMockBreakdown(qs,attempt){if(topic!=='__senior_math_mock__')return '';const book=seniorBook(track,seniorMockTopic),r=primaryMathResults(qs,attempt.answers);return '<div class="ealp-note" aria-label="উচ্চশ্রেণির অধ্যায়ভিত্তিক ফলাফল">'+Object.entries(r).sort((a,b)=>Number(a[0])-Number(b[0])).map(([i,v])=>'<p>'+esc(book[i].title)+': '+bn(v.correct)+' / '+bn(v.total)+(v.correct<v.total?' · আবার পড়ুন':' ✓')+'</p>').join('')+'</div>'+note('নিজস্ব অনুশীলন; অফিসিয়াল বোর্ড ফল নয়।')+button('senior-book','দুর্বল অধ্যায় আবার পড়ুন');}
@@ -2051,6 +2100,8 @@ root.addEventListener('click',e=>{
  else if(act==='coaching'){pane.innerHTML=head('কোচিং ও ব্যাচ','নিজস্ব পাঠ আগে; লাইভ ভর্তি এখনও খোলা নয়')+button('backcourse','← প্রস্তুতি কেন্দ্রে ফিরুন')+box('ব্যাচের কাঠামো',note('একটি বাস্তব কোচিং ব্যাচে নির্ধারিত শিক্ষক ও সময়সূচি, নির্ভরযোগ্য উপস্থিতি, একই পরীক্ষার সময়, ফলাফল প্রকাশ ও শিক্ষার্থীর সম্মতিতে অভিভাবক প্রবেশ থাকবে।')+note('এখন কোনো কৃত্রিম শিক্ষার্থী, স্কোর, ব্যাচ বা ফি নেওয়া হচ্ছে না।'));open();}
  else if(act==='study'&&track){const [i,j]=v.split(':').map(Number),t=courseTopics(track)[i];if(t){renderTopic(t);if(j>=0)renderChapter(j);}}
  else if(act==='lastnight'&&track)renderLastNight();
+ else if(act==='senior-practical'&&track?.grade>=9)renderSeniorPractical(Number(v));
+ else if(act==='practical-check'&&track?.grade>=9)checkSeniorPractical();
  else if(act==='senior-written'&&track?.grade>=9)renderSeniorWritten(Number(v));
  else if(act==='senior-book'&&seniorBook(track,seniorMockTopic).length)renderTopic(seniorMockTopic);
  else if(act==='senior-mock'||(act==='retry'&&topic==='__senior_math_mock__'))startSeniorMathMock(topic==='__senior_math_mock__'?seniorMockTopic:topic);
@@ -2097,6 +2148,6 @@ if(params.get('shell')==='shohojhub'&&window.parent!==window){
 if(requested&&portalCurrent!=='eaLearningPath'){
  if(Object.hasOwn(categories,requested))baseMenu(requested);else if(Object.hasOwn(courseDestinations,requested)){const [cat,id,t]=courseDestinations[requested],c=courses.get(id);if(c){baseMenu(cat);renderCourse(c);if(t)renderTopic(t)}}
 }
-window.eaLearningRelease='senior-math-dec28';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
+window.eaLearningRelease='senior-practical-dec28';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
 })();
 </script></body></html>

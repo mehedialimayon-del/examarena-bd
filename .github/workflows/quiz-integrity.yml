@@ -41,6 +41,8 @@ jobs:
         run: node tests/middle-math.mjs
       - name: SSC HSC group specific math books and written practice
         run: node tests/senior-math.mjs
+      - name: SSC HSC practical labs, numeric checking and responsive flow
+        run: node tests/senior-practical.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
