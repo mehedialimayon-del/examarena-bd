@@ -39,7 +39,7 @@ try {
    }
    await f.locator('[data-ea-utility="search"]').click();await f.locator('#eaGlobalSearch').fill('BCS');
    assert.ok((await f.locator('#eaSearchResults button').count())>=1);await f.locator('.ea-utility-close').click();
-   await f.locator('[data-ea-utility="notifications"]').click();assert.equal(await f.locator('#eaDailyReminder').isVisible(),true);await f.locator('.ea-utility-close').click();
+   await f.locator('[data-ea-utility="notifications"]').click();assert.equal(await f.locator('#eaReminderPlan').isVisible(),true);assert.equal(await f.locator('#eaDailyReminder').count(),0);await f.locator('#eaReminderPlan').click();assert.ok(await f.locator('#eaLearningPath').isVisible());await home();
    await f.locator('.mobile-nav a[href="#academy"]').click();assert.equal(await f.locator('#academy').isVisible(),true);await home();
    await f.locator('.mobile-nav a[href="#myDashboard"]').click();assert.equal(await f.locator('#myDashboard').isVisible(),true);await home();
    console.log('PASS 10 category buttons, 8 feature buttons, search, reminder panel, academy, profile and home return');

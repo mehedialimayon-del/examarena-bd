@@ -33,6 +33,8 @@ jobs:
         run: node tests/bcs-math-book.mjs
       - name: IELTS Academic Writing chapter practice
         run: node tests/ielts-writing.mjs
+      - name: Agricultural cluster exam plan, diagnostic and scoring
+        run: node tests/agri-admission.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
