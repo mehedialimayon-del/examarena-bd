@@ -1,0 +1,11 @@
+# Middle-school math learning expansion 28 December 2026
+
+30 original supplementary chapters for Grades 6, 7 and 8 (10/30 original MCQs per grade). With unchanged 45 primary chapters / 135 questions, Grades 1–8 contain 75 math units / 225 original questions. This is not the complete NCTB textbook or a verified coverage estimate of the current syllabus.
+
+Official source indexes: https://nctb.portal.gov.bd/site/page/7f37eb8b-6f37-4a11-9564-84423679dab4 (2026 secondary books), Grade 6 https://nctb.portal.gov.bd/pages/static-pages/695b987ac4774958d7b7040b, Grade 7 https://nctb.portal.gov.bd/pages/static-pages/695b9aeec4774958d7b70908, Grade 8 https://nctb.portal.gov.bd/site/page/6d8594f1-23d6-4d8e-af97-e0696f721e90. 2026 NCTB curriculum/assessment structure overview: https://nctb.portal.gov.bd/pages/static-pages/6922dce3933eb65569e12972 . Official book list verified, complete individual book content and redistribution rights not verified. Chapters are independently written and include explanations, highlights, worked examples, mnemonics and three independently checked practice prompts each.
+
+Grade 6: number factors, fractions, integers, ratio, percentage, expressions, equations, angle/lines, triangle/measurement, statistics. Grade 7: rational numbers, exponent/root, proportion, percentages, polynomial operations, identities, equations, parallel lines/triangles, area/volume, data. Grade 8: patterns/sequences, profit/simple interest, measurement, identities, rational expressions, simultaneous equations, sets, quadrilateral/Pythagoras, circle, data/probability. These are a pedagogical core sequence, not exact official chapter names or claims of full textbook coverage.
+
+New models: integer number line (Grade 6), angle sum bar (Grade 7), arithmetic sequence builder (Grade 8). Per-grade 20-question 20-minute mock selects two from each of ten chapters and shuffles choices. Results/weak-chapter suggestions, dated plan and night review reuse existing isolated local progress. No real student/financial data, no new permissions, no fees, no externally hosted reading.
+
+Test: 90 independently checked answer values, 90 shuffled balanced test selections, six viewports, every chapter at 390px, all three models, 19/20 mixed score fixture, weakness links and regression from earlier grades/BCS/IELTS/admission.
