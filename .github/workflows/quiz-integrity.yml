@@ -45,6 +45,8 @@ jobs:
         run: node tests/senior-practical.mjs
       - name: Grade 1–12 Bangla books, written practice and timed mock
         run: node tests/bangla-school.mjs
+      - name: Grade 1–12 English reading, grammar, writing, audio and timed mock
+        run: node tests/english-school.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
