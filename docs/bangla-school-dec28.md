@@ -1,0 +1,19 @@
+# ExamArena Bangla: grade 1–12 core learning — 28 Dec 2026
+
+## Content and navigation
+- 12 distinct grade-specific original books, each six chapters, 18 independent MCQs and two written activities. Totals: 72 chapters, 216 checked answers, 24 writing activities.
+- Grades 1–2 cover letters, vowel signs, word formation, conjunct consonants, elementary sentence building and original short reading.
+- Grades 3–5 develop reading comprehension, main idea, inference, parts of speech, punctuation, spelling, word formation, idiom, simple composition/letter/application.
+- Grades 6–8 develop literary understanding, evidence, morphology (including sandhi and compound formation), sentence types, expression, figurative language and writing.
+- Grades 9–12 provide separately labelled first-paper literature skills and second-paper grammar/writing units, with original stimuli rather than textbook excerpts. Each grade keeps distinct local progress and stage scopes. This is complementary core skill practice, not the complete actual board literature syllabus; no official marks or school-admission claims.
+- Every unit has introduction, illustrated example, highlighted takeaway, memory tip and three original questions with answer explanations; the selected original stimulus appears in contextual reading questions during quizzes/mocks. Original passages and prompts are not reproduced textbook extracts.
+- Each grade has 12-question/12-minute shuffled mock (two per chapter, remapped answers), results by chapter, weak-chapter review and daily/night plan integration. Writing textarea includes a word counter, example answer and self-review guidance, not automated official grading or saved server drafts. The pre-existing maths chapters, mock keys, practical labs and all navigation retained. No financial or student production records.
+- Test suite verifies 216 distinct stems (context included), independently stated expected answers, 24 writing works, 120 balanced shuffled mocks, 6 viewport widths, every chapter in all 12 grades at mobile width, 24 writing tasks, complete mock/weakness/plan/night journeys, no overflow or page errors.
+
+## Official reference check
+- [DPE National Student Assessment 2022, Appendix 3, PDF page 130 onward](https://api.ipemis.dpe.gov.bd/api/storage/download-file?absoluteFilePath=%2F2024-06-03%2Fcitizen-service%2Fdocument%2F1_1717358643004.pdf&downloadFromTemp=false#page=130): primary Bangla literacy performance descriptors, historical skills framework, not exact current syllabus. 
+- [NCTB first-grade 2026 textbook listing](https://nctb.portal.gov.bd/pages/static-pages/695b9adec4774958d7b708cd); [NCTB secondary/higher-secondary 2026 listing](https://nctb.portal.gov.bd/pages/static-pages/695b98afc4774958d7b7044c); [NCTB grades 9–10 2026 index](https://nctb.portal.gov.bd/pages/static-pages/695b99afc4774958d7b70612). These are publisher references not evidence of completed chapter matching or redistribution permission.
+- [NCTB circular dated 26 November 2025, hosted on Dhaka Board](https://dhakaeducationboard.gov.bd/data/20251127091513255544.pdf): verified on the scanned notice that the 2024–25 Bangla first-paper syllabus continues for the 2025–26 session and later sessions unless instructed otherwise. The actual full referenced 2024–25 prescribed text list, later changes and complete assessment structures not verified. No attempt to pass original exercises off as prescribed stories, poems or past papers.
+
+## Progress
+Fixed 20-gate register remains 7/20 (35%). Gate 08 is partial: core content/writing/mocks for all 12 grades now implemented; complete current class-/paper-specific prescribed literary and grammar content, lawful complete material and correct assessment coverage still need verification. Gate 07 syllabus gap unchanged. Next independent subject: academic English grades 1–12, only when user authorizes.
