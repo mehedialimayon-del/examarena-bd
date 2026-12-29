@@ -37,3 +37,6 @@ Next independent content gate: **10 — science and other academic subjects (sta
 
 ## 29 December 2026: HSC full language model practice
 [HSC model set 1 and source evidence](hsc-language-models-dec29-bn.md): four 100-mark papers, 35 MCQs, 11 creative questions with four-group choice, constructed grammar/writing and original English reading. Uses 2017 Bengali structure and 2026 board rubrics as historical reference, with 2027 final rules outstanding; grade 11/12 separate local records. Gates 08/09/11 remain partial; fixed overall score 7/20 (35%).
+
+## 29 December 2026: science learning pathways
+[Science stage evidence](science-learning-dec29-bn.md): 18 authored books / 197 chapters / 394 MCQs, 30 grade-stage-subject routes (28 grade-subject paths; general science common to two SSC groups), written reasoning, 18 safe virtual labs and a balanced timed practice per book. Grades 1–2 environmental concepts; 3–5 primary science; 6–8 science; SSC group-specific and HSC six papers. 2027 official chapter mapping and textbook rights not verified; gate 10/11 remain partial, fixed 7/20 = 35%.

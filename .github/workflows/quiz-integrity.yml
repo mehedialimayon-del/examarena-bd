@@ -53,6 +53,8 @@ jobs:
         run: node tests/ssc-language-models.mjs
       - name: HSC full language model papers, four-group choices, half marks and self-review
         run: node tests/hsc-language-models.mjs
+      - name: Science grades 1–12, group paths, digital labs and chapter mock
+        run: node tests/science-learning.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
