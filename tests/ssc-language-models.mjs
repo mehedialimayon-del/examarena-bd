@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';
-import http from 'node:http';import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+import http from 'node:http';import fs from 'node:fs';import pathmod from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8');
 const ctx=vm.createContext({});for(const id of ['data','ui'])vm.runInContext(html.match(new RegExp('<script id="ea-ssc-'+id+'">([\\s\\S]*?)<\\/script>'))[1],ctx);
 const {EASscPapers:papers,EASscModels:model}=ctx;
@@ -16,11 +16,11 @@ for(const [id,p] of Object.entries(papers)){
  if(id==='b1'){a.choices[2]=[0,1,2,3,4];assert.equal(model.validSelections(p,a),false);assert.ok(model.results(p,a).total<=100)}
 }
 console.log('PASS 4 papers / 400 marks, 67 independently checked MCQ keys, written choices and scoring');
-const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html;charset=utf-8');res.end(html)}).listen(0,'127.0.0.1');
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;if(pathname==='/'||pathname==='/index.html'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(html)};const relative=pathname.replace(/^\/+/,''),file=pathmod.resolve(relative);if(!file.startsWith(process.cwd()+pathmod.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.statusCode=404;return res.end('Not found')};const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp3':'audio/mpeg','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript'};res.setHeader('Content-Type',mime[pathmod.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res)}).listen(0,'127.0.0.1');
 await new Promise(r=>server.once('listening',r));const live=process.env.EA_SSC_LIVE==='1';const url=live?'https://shohojhub.com/modules/examarena-bd':'http://127.0.0.1:'+server.address().port+'/?path=academic';const browser=await chromium.launch({args:['--no-sandbox'],...(live&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{})});
 try{for(const width of (live?[390,1440]:[320,360,390,412,768,1440])){
- const c=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,ignoreHTTPSErrors:live});const page=await c.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});if(live)await page.locator('a[href*="academic"]').first().click({timeout:30000});const root=live?page.frameLocator('iframe[src*="examarena-bd"]'):page;const path=root.locator('#eaLearningPath');await path.waitFor({state:'visible',timeout:30000});const click=id=>path.locator('[data-ealp="'+id+'"]').first().click();const sc=path.locator('#sscModel');const press=act=>sc.locator('[data-ssc="'+act+'"]').click();
+ const c=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768,ignoreHTTPSErrors:live,reducedMotion:'reduce'});const page=await c.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});if(live)await page.locator('a[href*="academic"]').first().click({timeout:30000});const root=live?page.frameLocator('iframe[src*="examarena-bd"]'):page;const path=root.locator('#eaLearningPath');await path.waitFor({state:'visible',timeout:30000});const click=async id=>{const el=path.locator('[data-ealp="'+id+'"]').first();await el.waitFor({state:'visible'});try{await el.scrollIntoViewIfNeeded();await el.click()}catch(error){fs.mkdirSync('test-artifacts',{recursive:true});await page.screenshot({path:'test-artifacts/ssc-'+width+'-'+id.replace(/[^a-z0-9-]/gi,'-')+'.png'});console.error('Click bounds',id,await el.boundingBox());throw error}};const sc=path.locator('#sscModel');const press=act=>sc.locator('[data-ssc="'+act+'"]').click();
  await click('course:grade-10');assert.equal(await path.locator('[data-ealp^="ssc-model:"]').count(),4);
  for(const [id,p] of Object.entries(papers)){
   await click('ssc-model:'+id);assert.equal(await sc.getAttribute('data-paper'),id);assert.ok(await sc.getByText('১০০ নম্বর',{exact:false}).first().isVisible());await press('start');
