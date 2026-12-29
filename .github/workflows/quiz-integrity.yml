@@ -49,6 +49,8 @@ jobs:
         run: node tests/english-school.mjs
       - name: Language evidence review and syllabus-gap navigation
         run: node tests/language-curriculum-audit.mjs
+      - name: SSC full language model papers, selections, timing and self-review
+        run: node tests/ssc-language-models.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
