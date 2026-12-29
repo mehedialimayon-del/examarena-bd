@@ -43,6 +43,6 @@ try{
   }
   await click('menu:academic');
  }
- if(live){await page.locator('.ea-shell-exit').click();assert.ok(await page.locator('a[href*="academic"]').first().isVisible());}assert.deepEqual(errors,[]);console.log('PASS '+(live?'LIVE':'local')+' '+width+'px '+count+' grade/subject reviews + lesson/mock navigation');await ctx.close();
+ if(live){await root.locator('.ea-shell-exit').click();assert.ok(await page.locator('a[href*="academic"]').first().isVisible());}assert.deepEqual(errors,[]);console.log('PASS '+(live?'LIVE':'local')+' '+width+'px '+count+' grade/subject reviews + lesson/mock navigation');await ctx.close();
  }
 }finally{await browser.close();server.close()}

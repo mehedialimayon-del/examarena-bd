@@ -48,3 +48,9 @@
 - SSC পত্রভিত্তিক মান বণ্টন এবং বাংলা দ্বিতীয় পত্র সংশোধন অন্তর্ভুক্ত। HSC নতুন সংস্করণ ও cohort পৃথক। শেখার অগ্রগতি, মক, অডিও ও পূর্বের ১৪৪ অধ্যায় অক্ষুণ্ণ।
 - পূর্ণ chapter list/rights অনুপস্থিত। অনুমতি বা নির্ভরযোগ্য সরকারি উন্মুক্ত সংস্করণ ছাড়া সুরক্ষিত বই পুনরুৎপাদন/হোস্ট নয়; শিক্ষকের যাচাইকৃত সম্পূর্ণ নিজস্ব lessons ও পরীক্ষাগুলো ধাপে পূরণ করতে হবে।
 - পরীক্ষায় নম্বর বা admission guarantee নয়। পরবর্তী কাজ: সরকারি বইয়ের নির্দিষ্ট প্রকাশিত edition ও ToC সংগ্রহ, প্রত্যেকটির outcome ID ও app lesson/test ID মেলানো, নতুন original lessons, paper-specific full practice/rubric/teacher validation।
+
+## প্রকৃত পরীক্ষা (২৯ ডিসেম্বর)
+
+- স্থানীয় Chromium 320/360/390/412/768/1440px: audit, উৎসের ঠিকানা, পাঠ ও মক রিগ্রেশন সব পাস। 390px-এ ২৪টি পাঠপথ; অন্য মাপে শ্রেণি 1/8/10/12-র উভয় বিষয়। বাংলা ও ইংরেজির আগের স্বাধীন answer-key, shuffled mock, writing ও ইংরেজি audio flow-ও ছয় মাপে পাস।
+- GitHub Pages deployment 52446311137 সফল। [ShohojHub-এর আসল ExamArena](https://shohojhub.com/modules/examarena-bd) embedded iframe-এ 390px-এ সব ২৪টি, 1440px-এ ৮টি পাঠপথ, সরকারি উৎস খুলে ঠিকানা, নিজস্ব প্রথম অধ্যায় ও timed mock, back to course card, console ও overflow check পাস। প্রথম test harness-এর back selector iframe-এর বাইরে ছিল; selector ঠিক করে সব live check পুনরায় পাস, runtime code অপরিবর্তিত।
+- সরকারি পূর্ণ সিলেবাস মোতাবেক পাসের দাবি নয়; source audit partial।
