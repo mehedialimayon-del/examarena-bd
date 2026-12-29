@@ -31,3 +31,6 @@ Next independent content gate: **10 — science and other academic subjects (sta
 ## 29 December 2026: official Bangla/English coverage audit
 
 [24-path evidence and gap report](language-curriculum-audit-dec29-bn.md). 144 original lessons/432 MCQs reviewed, current official chapter-by-chapter completeness verified for 0/24; each remains partial. SSC 2027 paper allocation, later Bangla II correction, primary revised 2025 curriculum index and HSC 2026–27 revised edition notice documented. Gates 08, 09, 11 remain NOT COMPLETE; fixed overall score remains **7/20 = 35%**.
+
+## 29 December 2026: SSC language papers
+[SSC 2027 model set 1 evidence](ssc-language-models-dec29-bn.md): Bangla I/II and English I/II, 100 marks each, 67 MCQs, written choice rules, timed device-local practice, post-submission explanations and self-review. 6 local sizes and both embedded live sizes passed. Gates 08/09 remain incomplete because current full prescribed curriculum and supervised assessment are not yet verified. Fixed overall score remains **7/20 = 35%**.

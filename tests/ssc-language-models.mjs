@@ -42,7 +42,7 @@ try{for(const width of (live?[390,1440]:[320,360,390,412,768,1440])){
  }
  await click('menu:academic');await click('course:grade-9');await path.locator('[data-ealp^="topic:"]').filter({hasText:'বাংলা'}).first().click();assert.equal(await path.locator('[data-ealp^="ssc-model:"]').count(),2);await click('ssc-model:b1');assert.ok(await sc.locator('[data-ssc=start]').isVisible(),'grade 9 independent');await press('start');
  // Test deadline auto-submit without waiting three hours: simulated clock change on page.
- const frame=live?page.frames().find(f=>f.url().includes('examarena-bd')):page;await frame.evaluate(()=>{const now=Date.now;Date.now=()=>now()+181*60000});await sc.locator('#sscTotal').waitFor({timeout:3000});assert.match(await sc.innerText(),/সময় শেষ/);assert.equal(await sc.locator('#sscTotal').innerText(),'০ / ১০০');await press('back');
+ const frame=live?page.frames().find(f=>f.parentFrame()&&f.url().includes('examarena-bd')):page;await frame.evaluate(()=>{const now=Date.now;Date.now=()=>now()+181*60000});await sc.locator('#sscTotal').waitFor({timeout:3000});assert.match(await sc.innerText(),/সময় শেষ/);assert.equal(await sc.locator('#sscTotal').innerText(),'০ / ১০০');await press('back');
  if(live){await root.locator('.ea-shell-exit').click();assert.ok(await page.locator('a[href*="academic"]').first().isVisible())}
  assert.deepEqual(errors,[]);console.log('PASS '+(live?'LIVE':'local')+' '+width+'px all 4 papers, 100/100 workflow, persistence, deadline, no overflow');await c.close();
 }}finally{await browser.close();server.close()}
