@@ -34,3 +34,6 @@ Next independent content gate: **10 — science and other academic subjects (sta
 
 ## 29 December 2026: SSC language papers
 [SSC 2027 model set 1 evidence](ssc-language-models-dec29-bn.md): Bangla I/II and English I/II, 100 marks each, 67 MCQs, written choice rules, timed device-local practice, post-submission explanations and self-review. 6 local sizes and both embedded live sizes passed. Gates 08/09 remain incomplete because current full prescribed curriculum and supervised assessment are not yet verified. Fixed overall score remains **7/20 = 35%**.
+
+## 29 December 2026: HSC full language model practice
+[HSC model set 1 and source evidence](hsc-language-models-dec29-bn.md): four 100-mark papers, 35 MCQs, 11 creative questions with four-group choice, constructed grammar/writing and original English reading. Uses 2017 Bengali structure and 2026 board rubrics as historical reference, with 2027 final rules outstanding; grade 11/12 separate local records. Gates 08/09/11 remain partial; fixed overall score 7/20 (35%).

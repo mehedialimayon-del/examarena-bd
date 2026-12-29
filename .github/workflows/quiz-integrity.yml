@@ -51,6 +51,8 @@ jobs:
         run: node tests/language-curriculum-audit.mjs
       - name: SSC full language model papers, selections, timing and self-review
         run: node tests/ssc-language-models.mjs
+      - name: HSC full language model papers, four-group choices, half marks and self-review
+        run: node tests/hsc-language-models.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
