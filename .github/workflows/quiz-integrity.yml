@@ -47,6 +47,8 @@ jobs:
         run: node tests/bangla-school.mjs
       - name: Grade 1–12 English reading, grammar, writing, audio and timed mock
         run: node tests/english-school.mjs
+      - name: Language evidence review and syllabus-gap navigation
+        run: node tests/language-curriculum-audit.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4

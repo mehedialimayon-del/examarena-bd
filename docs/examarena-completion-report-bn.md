@@ -29,3 +29,8 @@
 পরের স্বতন্ত্র বিষয়: শ্রেণিভিত্তিক বিজ্ঞান (গেট ১০-এর প্রথম অংশ); [ইংরেজির বিস্তারিত নথি](english-school-dec28.md)। [বাংলা অধ্যায়ের বিস্তারিত নথি](bangla-school-dec28.md)। ৯–১২ গণিতের ১২টি ব্যবহারিক ল্যাব যোগ হয়েছে; ২০২৭ পূর্ণ সরকারি যাচাই এখনও বাকি। [বিস্তারিত উৎস ও পরীক্ষার নথি](senior-math-verification-dec28.md)। সব গেট পাস না হওয়া পর্যন্ত ExamArena-কে ১০০% সম্পূর্ণ বলা হবে না। প্রতিটি ধাপে একই ২০টি কাজের তালিকা থাকবে।
 
 লাইভ: https://shohojhub.com/modules/examarena-bd
+
+
+## 29 December 2026: official Bangla/English coverage audit
+
+[24-path evidence and gap report](language-curriculum-audit-dec29-bn.md). 144 original lessons/432 MCQs reviewed, current official chapter-by-chapter completeness verified for 0/24; each remains partial. SSC 2027 paper allocation, later Bangla II correction, primary revised 2025 curriculum index and HSC 2026–27 revised edition notice documented. Gates 08, 09, 11 remain NOT COMPLETE; fixed overall score remains **7/20 = 35%**.

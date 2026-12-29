@@ -26,3 +26,8 @@ This register is a fixed, auditable project milestone checklist, not an estimate
 | 20 | Actual approved course prices/credits, secure payment and refund/entitlement integration, real signed sandbox-to-production verification, final module-wide live QA without sample purchases | NOT COMPLETE — currently free; price examples not activated, no real payment/credit integration |
 
 Next independent content gate: **10 — science and other academic subjects (start with science)**. Gate 09 now has grade-specific four-skill supplementary core content; complete prescribed syllabus/assessment coverage is not yet verified. Gate 08 now has original core materials; complete current prescribed content and assessment coverage remain open. Gate 07 still requires current complete syllabus/source mapping and applicable practical assessment coverage; keep it open while developing other subjects. Preserve current source data, admissions navigation, school math exams and all previously passed gates. Do not activate fees, enrollments, or real financial operations just to mark a test passed.
+
+
+## 29 December 2026: official Bangla/English coverage audit
+
+[24-path evidence and gap report](language-curriculum-audit-dec29-bn.md). 144 original lessons/432 MCQs reviewed, current official chapter-by-chapter completeness verified for 0/24; each remains partial. SSC 2027 paper allocation, later Bangla II correction, primary revised 2025 curriculum index and HSC 2026–27 revised edition notice documented. Gates 08, 09, 11 remain NOT COMPLETE; fixed overall score remains **7/20 = 35%**.

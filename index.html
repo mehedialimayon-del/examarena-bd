@@ -2114,7 +2114,7 @@ function banglaBook(c,t){return c?.grade&&t==='বাংলা'?banglaBooks[c.gr
 function banglaPanel(c,t){
  const book=banglaBook(c,t);if(!book.length)return '';
  const prior=state().scores?.__bangla_mock__,known=book.filter((_,i)=>state().scores?.['বাংলা#'+i]?.total>0).length;
- return box('বাংলা প্রস্তুতি · '+bn(book.length)+' অধ্যায়',note('নিজস্ব পাঠ, সাহিত্যবোধ, ব্যাকরণ, লেখার অনুশীলন ও প্রশ্ন। সম্পূর্ণ সরকারি পাঠ্যবই বা বিগত বছরের প্রশ্ন নয়।')+note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length))+button('bangla-mock','১২ প্রশ্নের বাংলা মক শুরু করুন','১২ মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+link(c.grade<=5?banglaSources.primary:c.grade<=8?banglaSources.secondary:c.grade<=10?banglaSources.ssc:banglaSources.hsc,c.grade<=5?'DPE বাংলা দক্ষতার নির্দেশক (২০২২)':'সরকারি বই / বোর্ডের তথ্য'))+box('লেখার অনুশীলন',grid(banglaWriting[c.grade].map(([label],i)=>button('bangla-write:'+i,label,'নিজের লেখা ও মডেল উত্তর')).join('')));
+ return box('বাংলা প্রস্তুতি · '+bn(book.length)+' অধ্যায়',note('নিজস্ব পাঠ, সাহিত্যবোধ, ব্যাকরণ, লেখার অনুশীলন ও প্রশ্ন। সম্পূর্ণ সরকারি পাঠ্যবই বা বিগত বছরের প্রশ্ন নয়।')+note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length))+button('bangla-mock','১২ প্রশ্নের বাংলা মক শুরু করুন','১২ মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):''))+box('লেখার অনুশীলন',grid(banglaWriting[c.grade].map(([label],i)=>button('bangla-write:'+i,label,'নিজের লেখা ও মডেল উত্তর')).join('')));
 }
 function renderBanglaWrite(i){const task=banglaWriting[track?.grade]?.[i];if(!task||!banglaBook(track,topic).length)return;closeClock();attempt=null;chapterIndex=-1;pane.innerHTML=head(track.name+' · বাংলা লেখা',task[0])+button('backtopic','← বাংলার সব অধ্যায়')+box('লেখার কাজ',note(task[1])+'<label for="ealpBanglaDraft">নিজের উত্তর লিখুন</label><textarea id="ealpBanglaDraft" rows="7" maxlength="12000" style="box-sizing:border-box;width:100%;background:#10263b;color:#fff;border:1px solid #63849e;border-radius:12px;padding:12px;font:inherit"></textarea><p id="ealpBanglaCount" aria-live="polite">০ শব্দ</p>'+note('এই খসড়া শুধু এই পৃষ্ঠায়; সার্ভারে যায় না।')+'<details><summary>উদাহরণ ও নিজের লেখা যাচাই</summary><p>'+esc(task[2])+'</p><p>'+esc(task[3])+'</p>'+note('এটি স্ব-মূল্যায়ন, সরকারি লিখিত পরীক্ষার নম্বর নয়।')+'</details>');open();}
 function startBanglaMock(){const book=banglaBook(track,'বাংলা');if(!book.length)return;closeClock();topic='__bangla_mock__';chapterIndex=-1;const list=makeSchoolMock(book);attempt={i:0,correct:0,answers:[],list,deadline:Date.now()+list.length*60000};showQuiz();}
@@ -2155,7 +2155,7 @@ const englishBooks=Object.fromEntries(Object.entries(englishCoreData).map(([g,ro
 function englishBook(c,t){return c?.grade&&t==='English'?englishBooks[c.grade]||[]:[]}
 function englishPanel(c,t){
  const book=englishBook(c,t);if(!book.length)return '';const prior=state().scores?.__english_mock__,heard=state().scores?.__english_listen__,known=book.filter((_,i)=>state().scores?.['English#'+i]?.total>0).length;
- return box('English preparation · '+bn(book.length)+' অধ্যায়',note('Reading, vocabulary, grammar, composition, listening ও speaking-এর নিজস্ব মূল পাঠ। সরকারি বই বা বিগত প্রশ্নের অনুলিপি নয়।')+note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length))+button('english-mock','১২ প্রশ্নের ইংরেজি মক শুরু করুন','১২ মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+link(englishSources.books,'NCTB ২০২৬ বইয়ের সূচি')+link(englishSources.curriculum,'২০১২ ইংরেজি শিক্ষাক্রম · পুরোনো নির্দেশিকা')+(c.grade>=9&&c.grade<=10?link(englishSources.ssc,'SSC ২০২৬ মূল্যায়ন নির্দেশনা (তারিখ যাচাই করুন)'):''))
+ return box('English preparation · '+bn(book.length)+' অধ্যায়',note('Reading, vocabulary, grammar, composition, listening ও speaking-এর নিজস্ব মূল পাঠ। সরকারি বই বা বিগত প্রশ্নের অনুলিপি নয়।')+note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length))+button('english-mock','১২ প্রশ্নের ইংরেজি মক শুরু করুন','১২ মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):''))
  +box('Writing lab · লেখার অনুশীলন',grid(englishWriting[c.grade].map(([label],i)=>button('english-write:'+i,label,'নিজের লেখা ও মডেল উত্তর')).join('')))
  +box('Listening & Speaking lab',button('english-listen','শুনুন, উত্তর দিন ও বলুন','প্রকৃত অডিও · নিজের উচ্চারণ যাচাই')+(heard?note('সর্বশেষ listening: '+bn(heard.correct)+' / '+bn(heard.total)):'')+note('Speaking নিজে অনুশীলন; মাইক্রোফোন রেকর্ড বা স্বয়ংক্রিয় সরকারি স্কোর নেই।')+(c.grade<=5?link(englishSources.listening,'DPE listening/speaking উপকরণের তথ্য'):''));
 }
@@ -2255,10 +2255,86 @@ function renderLastNight(){
  if(track.id==='agri-cluster')html+=box('পরীক্ষার আগের প্রস্তুতি',note('প্রবেশপত্র প্রিন্ট, পরীক্ষার কেন্দ্র ও আসন বিন্যাস যাচাই করুন। বাংলাদেশ সময় সকাল ১০টার মধ্যে পরীক্ষাকক্ষে উপস্থিত থাকুন; পরীক্ষা সকাল ১১টা থেকে দুপুর ১২টা।')+button('agri-mock','সংক্ষিপ্ত ডায়াগনস্টিক আবার দিন'));
  if(pick.length)html+=box(weak.length||diagWeak.length||primaryWeak.length||seniorWeak.length||banglaWeak.length||englishWeak.length?'আপনার দুর্বল অধ্যায় আগে':'জরুরি রিভিশন পাঠ',pick.map(u=>{const ch=u.chapter>=0?chaptersFor(track,u.topic)[u.chapter]:null;return '<div class="ealp-box"><h4>'+esc(u.title)+'</h4>'+(ch?'<p>'+esc(ch.memory)+'</p>':'')+button('study:'+u.index+':'+u.chapter,'পাঠ ও অনুশীলন খুলুন')+'</div>'}).join(''));if(units.some(u=>u.questions.length))html+=box('ছোট পরীক্ষা',button('mock','প্রাথমিক রিভিশন মক')+note('প্রকাশিত অনুশীলনের প্রশ্ন; ভর্তি বা চাকরি পাওয়ার সম্ভাবনা নিশ্চিত করে না।'));pane.innerHTML=html;open();
 }
+// Dated curriculum evidence; a source listing is not chapter-level verification.
+const languageAuditSources={
+ primary:'https://nctb.portal.gov.bd/pages/static-pages/6922dd0b933eb65569e13492',
+ primaryIndex:'https://file-dhaka.portal.gov.bd/uploads/db2b61ad-3be1-466b-9464-0b5c16e38fbe/685/112/6a2/6851126a268ae331111496.pdf#page=6',
+ allBooks:'https://nctb.portal.gov.bd/site/page/feb268fc-564f-4d1b-a7c0-4cd7559ac93a/-',
+ secondary:'https://nctb.portal.gov.bd/site/page/7f37eb8b-6f37-4a11-9564-84423679dab4',
+ ssc:'https://dhakaeducationboard.gov.bd/Moderator%20Training%20Manual/SSC-25/Book_10__BGS.pdf#page=101',
+ sscBanglaCorrection:'https://dhakaeducationboard.gov.bd/data/20251005152648455874.pdf#page=3',
+ hsc2027:'https://www.jessoreboard.gov.bd/uploads/notice/06_20251201154849_934.pdf',
+ hscNew:'https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2026/9/2bc5630e-eee1-4cd6-a945-cb39bda5b7ed.pdf#page=2'
+};
+const languageGradeSources={
+ 1:['https://nctb.portal.gov.bd/pages/static-pages/695b9adec4774958d7b708cd','২০২৬ বইয়ের নামে বাংলা ও ইংরেজি নিশ্চিত'],
+ 2:['https://nctb.portal.gov.bd/pages/static-pages/6922ded2933eb65569e1da10','২০২৫ বইয়ের নামে বাংলা ও ইংরেজি নিশ্চিত; ২০২৬/২০২৭ সংস্করণ অযাচাইকৃত'],
+ 3:['https://nctb.portal.gov.bd/pages/static-pages/695b9980c4774958d7b70591','২০২৬ শ্রেণির সূচি শনাক্ত; বইয়ের পূর্ণ সূচিপত্র অপ্রাপ্ত'],
+ 4:['https://nctb.portal.gov.bd/pages/static-pages/695b99ccc4774958d7b70680','২০২৬ শ্রেণির সূচি শনাক্ত; বইয়ের পূর্ণ সূচিপত্র অপ্রাপ্ত'],
+ 5:['https://nctb.portal.gov.bd/pages/static-pages/695b9a68c4774958d7b707a5','২০২৬ শ্রেণির সূচি শনাক্ত; বইয়ের পূর্ণ সূচিপত্র অপ্রাপ্ত'],
+ 6:['https://nctb.portal.gov.bd/pages/static-pages/695b987ac4774958d7b7040b','২০২৬ শ্রেণির সূচি শনাক্ত; বইয়ের পূর্ণ সূচিপত্র অপ্রাপ্ত'],
+ 7:['https://nctb.portal.gov.bd/pages/static-pages/695b9aeec4774958d7b70908','২০২৬ শ্রেণির সূচি শনাক্ত; বইয়ের পূর্ণ সূচিপত্র অপ্রাপ্ত'],
+ 8:['https://nctb.portal.gov.bd/site/page/6d8594f1-23d6-4d8e-af97-e0696f721e90','২০২৬ বইয়ের তালিকা নিশ্চিত: বাংলা সাহিত্য, দ্রুতপঠন, ব্যাকরণ; English For Today ও ব্যাকরণ/রচনা'],
+ 9:['https://nctb.portal.gov.bd/pages/static-pages/695b99afc4774958d7b70612','২০২৬ নবম–দশমের যৌথ সূচি; SSC ২০২৭ মান বণ্টনের নথি পৃথক'],
+ 10:['https://nctb.portal.gov.bd/pages/static-pages/695b99afc4774958d7b70612','২০২৬ নবম–দশমের যৌথ সূচি; SSC ২০২৭ মান বণ্টনের নথি পৃথক'],
+ 11:[languageAuditSources.hscNew,'২০২৬–২৭ নতুন HSC বইয়ের সংস্করণ বিজ্ঞপ্তিতে নিশ্চিত; অধ্যায় তালিকা নয়'],
+ 12:[languageAuditSources.hsc2027,'২০২৫–২৬ শিক্ষাবর্ষের বাংলা প্রথম পত্রে ২০২৪–২৫ পাঠ্যসূচির ধারাবাহিকতা; পরবর্তী নির্দেশনা সাপেক্ষে']
+};
+const languageAuditGaps={
+  বাংলা:[
+ 'পূর্ণ বর্ণ/কার ও যুক্তবর্ণের অগ্রগতি, ছড়া, পাঠ্য গল্প ও শোনা-বলা মূল্যায়ন।',
+ 'সম্পূর্ণ পাঠ্য গল্প-কবিতা, শব্দভান্ডার, পাঠপ্রবাহ, শ্রুতিলিখন ও মৌখিক কাজ।',
+ 'নির্ধারিত গদ্য/কবিতা, শ্রুতিপাঠ, বানান, বর্ণনামূলক লেখা ও পূর্ণ মূল্যায়ন।',
+ 'সব নির্ধারিত সাহিত্য, শব্দার্থ, ব্যাকরণ, পাঠপ্রবাহ ও রচনার ধরন।',
+ 'নির্ধারিত সাহিত্য, শ্রবণ-কথন, বিস্তৃত লিখিত কাজ এবং সম্পূর্ণ দক্ষতা যাচাই।',
+ 'পাঠ্য গদ্য-কবিতা ও দ্রুতপঠন; সব ব্যাকরণ/নির্মিতি ও লিখিত পরীক্ষার ধরন।',
+ 'পাঠ্য সাহিত্য, দ্রুতপঠন, সম্পূর্ণ ব্যাকরণ ও নির্মিতি; প্রশ্নপত্র কাঠামো।',
+ 'সাহিত্য-কণিকা, আনন্দপাঠ ও ব্যাকরণ/নির্মিতির পূর্ণ পাঠ; নির্ধারিত মূল্যায়ন।',
+ 'প্রথম পত্রের নির্ধারিত গদ্য, কবিতা, উপন্যাস, নাটক; দ্বিতীয় পত্রের সম্পূর্ণ ব্যাকরণ ও রচনাবিভাগ।',
+ 'দুই পত্রের সম্পূর্ণ পাঠ, উপন্যাস-নাটক, ৩০ MCQ এবং সব লিখিত প্রশ্নের পৃথক মক।',
+ 'নতুন সাহিত্যপাঠ ও সহপাঠের প্রতিটি নির্ধারিত রচনা এবং দ্বিতীয় পত্রের সম্পূর্ণ ব্যাকরণ/নির্মিতি।',
+ 'প্রযোজ্য HSC বর্ষের সাহিত্যপাঠ/সহপাঠ, ভাষারীতি, নির্মিতি ও দুই পত্রের পূর্ণ পরীক্ষা।'
+ ],
+ English:[
+ 'পূর্ণ alphabet/sound, classroom vocabulary, সংখ্যা, শোনা-বলা, হাতের লেখা ও পর্যবেক্ষণ।',
+ 'প্রতিটি পাঠ্য ইউনিট, সংখ্যা ও শব্দভান্ডার, শোনা-বলা এবং পাঠ্যবইয়ের লিখনকাজ।',
+ 'সব unit/theme, বিস্তৃত vocabulary, functional language, reading এবং speaking মূল্যায়ন।',
+ 'নির্ধারিত সব পাঠ, vocabulary, conversation, listening ও সম্পূর্ণ writing মূল্যায়ন।',
+ 'সব unit/lesson, text comprehension, listening/speaking, নির্ধারিত লিখন ধরন।',
+ 'English For Today-এর প্রতিটি ইউনিট, সম্পূর্ণ grammar/composition ও নির্ধারিত লিখিত পরীক্ষা।',
+ 'পাঠ্যবইয়ের সব reading/listening unit, grammar/composition ও পাঠ্যভিত্তিক মক।',
+ 'দুই বইয়ের সব ইউনিট, গল্প-সংলাপ, সম্পূর্ণ grammar ও composition।',
+ 'Seen/unseen পাঠ, textbook poems/stories, matching, rearrangement ও পূর্ণ প্রথম/দ্বিতীয় পত্রের মক।',
+ 'নির্ধারিত পাঠ্যবই, সব reading/writing ও grammar task, পূর্ণ ১০০ নম্বরের পৃথক দুই পত্র।',
+ 'নতুন English For Today-এর সব ইউনিট, প্রথম/দ্বিতীয় পত্রের সম্পূর্ণ grammar/writing এবং প্রযোজ্য মূল্যায়ন।',
+ 'HSC বর্ষের নির্ধারিত পাঠ ও দুই পত্রের পূর্ণ কাঠামো; লেখার শিক্ষক-যাচাই এবং প্রযোজ্য শ্রবণ-কথন।'
+ ]
+};
+const languagePrimaryPages={বাংলা:[13,27,43,61,79],English:[115,127,139,157,179]};
+const sscLanguageMarks={
+ বাংলা:[
+ ['১ম পত্র','সৃজনশীল ৫০ · বর্ণনামূলক ২০ · MCQ ৩০','গদ্য/কবিতা এবং সহপাঠের উপন্যাস-নাটক প্রস্তুত করুন।'],
+ ['২য় পত্র','লিখিত ৭০ · MCQ ৩০','অনুচ্ছেদ, চিঠি, সারমর্ম, ভাবসম্প্রসারণ, সংবাদ প্রতিবেদন, প্রবন্ধ। ২০২৬ থেকে অনুবাদের বরাদ্দ প্রতিবেদনে গেছে।']
+ ],
+ English:[
+ ['First paper','Reading 70 · Writing 30','Seen/unseen text, poem/story questions, completion and dialogue.'],
+ ['Second paper','Grammar 60 · Writing 40','Grammar and composition; practise the full paper separately.']
+ ]
+};
+function languageAuditPanel(c,t,book){
+ const g=c.grade,source=languageGradeSources[g],gap=languageAuditGaps[t]?.[g-1];if(!source||!gap)return '';
+ let detail=note(source[1])+link(source[0],'সরকারি শ্রেণি/সংস্করণের প্রমাণ')+note('নিজস্ব পাঠ '+bn(book.length)+' · প্রশ্ন '+bn(book.reduce((n,ch)=>n+ch.questions.length,0))+'; এগুলো সরকারি অধ্যায়ের সংখ্যা নয়।')+'<ul>'+book.map(ch=>'<li>'+esc(ch.title)+'</li>').join('')+'</ul>'+note('বাকি যাচাই ও প্রস্তুতি: '+gap);
+ if(g<=5)detail+=note('প্রাথমিক শিক্ষাক্রম ২০২১ (পরিমার্জিত ২০২৫): মুদ্রিত পৃষ্ঠা '+bn(languagePrimaryPages[t][g-1])+' থেকে শ্রেণিভিত্তিক বিস্তারিত নির্দেশনা। সূচি যাচাই হয়েছে; পূর্ণ শিখনফল মিলেনি।')+link(languageAuditSources.primary,'NCTB পরিমার্জিত শিক্ষাক্রম')+link(languageAuditSources.primaryIndex,'শিক্ষাক্রমের সূচিপত্র');
+ if(g<=10)detail+=note('২০২৭ শিক্ষাবর্ষের সম্পূর্ণ বইয়ের অধ্যায়সূচি এখনো নিশ্চিতভাবে উদ্ধার করা যায়নি। ২০২৬-র সূচি বা পুরোনো প্রকাশনা ২০২৭-এর পূর্ণ সিলেবাস নয়।');
+ if(g===9||g===10)detail+=sscLanguageMarks[t].map(row=>box(row[0]+' · ১০০ নম্বর',note(row[1])+note(row[2]))).join('')+note('SSC ২০২৭ পরীক্ষার প্রকাশিত মূল মান বণ্টন; শিক্ষাবর্ষ ও পরবর্তী সংশোধন মিলিয়ে পড়ুন। এই অ্যাপের ১২ প্রশ্নের মক পূর্ণ বোর্ড পরীক্ষা নয়।')+link(languageAuditSources.ssc,'SSC ২০২৭ মূল্যায়ন · মুদ্রিত পৃষ্ঠা ৯২–৯৪')+(t==='বাংলা'?link(languageAuditSources.sscBanglaCorrection,'বাংলা ২য় পত্রের পরবর্তী সংশোধন (২২ সেপ্টেম্বর ২০২৫)'):'');
+ if(g>=11)detail+=note(g===11?'একাদশ: ২০২৬–২৭ শিক্ষাবর্ষের সংশোধিত বই; ২০২৭ HSC পরীক্ষার্থী ধরে নেবেন না।':'দ্বাদশ: পরীক্ষাবর্ষ/ভর্তি শিক্ষাবর্ষ আলাদা করে মিলিয়ে নিন।')+note('২৮ সেপ্টেম্বর ২০২৬-এর বিজ্ঞপ্তিতে নতুন সাহিত্যপাঠ, সহপাঠ ও English For Today সংস্করণ নিশ্চিত। পূর্ণ পাঠ্য/পরীক্ষা তালিকা ও পুনঃপ্রকাশের অনুমতি যাচাই বাকি।')+link(languageAuditSources.hscNew,'NCTB নতুন বইয়ের বিজ্ঞপ্তি')+(t==='বাংলা'?link(languageAuditSources.hsc2027,'২০২৫–২৬ শিক্ষাবর্ষের প্রথম পত্রের বোর্ড নির্দেশনা'):'');
+ return box('সরকারি সিলেবাস যাচাই', '<div id="ealpLanguageAudit" data-grade="'+g+'" data-subject="'+esc(t)+'" data-status="partial">'+note('আংশিক যাচাই · ২৯ ডিসেম্বর ২০২৬। সম্পূর্ণ সরকারি সিলেবাস হিসেবে গণ্য নয়।')+'<details><summary>কী মিলেছে, কী বাকি ও সরকারি উৎস</summary>'+detail+'</details></div>');
+}
+
 function renderTopic(t){
  closeClock();topic=t;chapterIndex=-1;attempt=null;let lesson=banglaBook(track,t).length||englishBook(track,t).length?null:lessonFor(track,t),chapters=chaptersFor(track,t),html=head(track.name+' · '+t,'বুঝে পড়ুন, উদাহরণ দেখুন, তারপর পরীক্ষা দিন')+button('backcourse','← প্রস্তুতি কেন্দ্রে ফিরুন');
- if(banglaBook(track,t).length)html+=banglaPanel(track,t);
- if(englishBook(track,t).length)html+=englishPanel(track,t);
+ if(banglaBook(track,t).length)html+=banglaPanel(track,t)+languageAuditPanel(track,t,banglaBook(track,t));
+ if(englishBook(track,t).length)html+=englishPanel(track,t)+languageAuditPanel(track,t,englishBook(track,t));
  if(seniorBook(track,t).length){const book=seniorBook(track,t),st=state(),prior=st.scores?.['__senior_math_mock__:'+t],known=book.filter((_,i)=>st.scores?.[t+'#'+i]?.total>0).length;html+=box('নিজস্ব অধ্যায়ভিত্তিক পরীক্ষা',note(bn(book.length)+' অধ্যায়; নিজে পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length)+'। এটি পূর্ণ সরকারি লিখিত/ব্যবহারিক পরীক্ষা নয়।')+button('senior-mock',bn(book.length*2)+' প্রশ্নের মক শুরু করুন',bn(book.length*2)+' মিনিট · প্রতি অধ্যায় থেকে ২টি')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+link(track.grade<=10?seniorSources.ssc:seniorSources.hsc,'সরকারি শিক্ষাক্রমের তথ্য')+box('লিখিত অনুশীলন · নিজে যাচাই',grid((seniorWritten[t]||[]).map(([label],i)=>button('senior-written:'+i,label,'খাতায় সমাধান / এখানে লিখুন')).join(''))));}
  if(seniorBook(track,t).length)html+=practicalPanel(t);
  if(track.grade&&t==='গণিত'&&primaryMathBook(track.grade).length){const book=primaryMathBook(track.grade),st=state(),known=book.filter((_,i)=>st.scores?.['গণিত#'+i]?.total>0).length,prior=st.scores?.__primary_math_mock__;html+=box('অধ্যায়ের প্রস্তুতি ও মক',note('অধ্যায় পরীক্ষা দিয়েছেন '+bn(known)+' / '+bn(book.length)+'।')+button('primary-mock',bn(book.length*2)+' প্রশ্নের মক শুরু করুন')+(prior?note('সর্বশেষ মক: '+bn(prior.correct)+' / '+bn(prior.total)):'')+(prior?.chapters?grid(Object.entries(prior.chapters).filter(([i,r])=>book[i]&&r.correct<r.total).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total).map(([i,r])=>button('chapter:'+i,book[i].title,'দুর্বল অধ্যায় · '+bn(r.correct)+' / '+bn(r.total))).join('')):'')+(track.grade<=5?link(primaryMathSource,'দক্ষতা নির্দেশক ও সূত্র'):link(track.url||middleMathSource,'NCTB পাঠ্যপুস্তকের তথ্য')));}
@@ -2411,6 +2487,6 @@ if(params.get('shell')==='shohojhub'&&window.parent!==window){
 if(requested&&portalCurrent!=='eaLearningPath'){
  if(Object.hasOwn(categories,requested))baseMenu(requested);else if(Object.hasOwn(courseDestinations,requested)){const [cat,id,t]=courseDestinations[requested],c=courses.get(id);if(c){baseMenu(cat);renderCourse(c);if(t)renderTopic(t)}}
 }
-window.eaLearningRelease='english-core-dec28';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
+window.eaLearningRelease='language-curriculum-audit-dec29';window.eaLearningStats={banks:[...courses.values()].filter(c=>c.type==='bank').length,universities:universities.length,grades:12,languages:lang.length};
 })();
 </script></body></html>
