@@ -40,7 +40,7 @@ try{for(const width of (live?[390,1440]:[320,360,390,412,768,1440])){
   const sections=sc.locator('.ssc-review');for(let i=0;i<await sections.count();i++){const d=sections.nth(i);if(!(await d.getAttribute('open')!==null))await d.locator('summary').click();const selects=d.locator('[data-ssc-review]');for(let j=0;j<await selects.count();j++){const x=selects.nth(j);const k=await x.getAttribute('data-ssc-review');const [si,idx]=k.split('-').map(Number);await x.selectOption(String(p.sections[si].items[idx].marks))}}
   assert.equal(await sc.locator('#sscTotal').innerText(),'১০০ / ১০০');await press('back');await click('ssc-model:'+id);assert.equal(await sc.locator('#sscTotal').innerText(),'১০০ / ১০০');await press('back');
  }
- await click('menu:academic');await click('course:grade-9');await path.locator('[data-ealp^="topic:"]').filter({hasText:'বাংলা'}).first().click();assert.equal(await path.locator('[data-ealp^="ssc-model:"]').count(),2);
+ await click('menu:academic');await click('course:grade-9');await path.locator('[data-ealp="topic:0"]').first().click();assert.equal(await path.locator('[data-ealp^="ssc-model:"]').count(),2);
  // Test the desktop subject-card entry with a real pointer at the visible button centre.
  // The hosted runner repeatedly reports sub-frame locator instability despite the artifact
  // showing the button fully in view. Do not force-click or invoke a DOM click.

@@ -6,6 +6,10 @@ on:
 jobs:
   quiz:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [core, math, language, science-social]
     permissions:
       contents: read
     steps:
@@ -20,52 +24,73 @@ jobs:
       - name: Install Chromium and dependencies
         run: npx playwright install --with-deps chromium
       - name: Mobile learner journey smoke test
+        if: matrix.group == 'core'
         run: node tests/mobile-flow.cjs
       - name: Responsive home and navigation
+        if: matrix.group == 'core'
         run: node tests/home-fit.mjs
       - name: Embedded and standalone mock test
+        if: matrix.group == 'core'
         run: node tests/embedded-flow.mjs
       - name: Learning pathways and independent progress
+        if: matrix.group == 'core'
         run: node tests/learning-paths.mjs
       - name: Premium in-app classroom and timed examination
+        if: matrix.group == 'core'
         run: node tests/premium-classroom.mjs
       - name: BCS mathematics chapter bank and direct exam entry
+        if: matrix.group == 'math'
         run: node tests/bcs-math-book.mjs
       - name: IELTS Academic Writing chapter practice
+        if: matrix.group == 'core'
         run: node tests/ielts-writing.mjs
       - name: Agricultural cluster exam plan, diagnostic and scoring
+        if: matrix.group == 'core'
         run: node tests/agri-admission.mjs
       - name: Primary grade mathematics books and interactive practice
+        if: matrix.group == 'math'
         run: node tests/primary-math.mjs
       - name: Middle grade mathematics chapters and interactive models
+        if: matrix.group == 'math'
         run: node tests/middle-math.mjs
       - name: SSC HSC group specific math books and written practice
+        if: matrix.group == 'math'
         run: node tests/senior-math.mjs
       - name: SSC HSC practical labs, numeric checking and responsive flow
+        if: matrix.group == 'math'
         run: node tests/senior-practical.mjs
       - name: Grade 1–12 Bangla books, written practice and timed mock
+        if: matrix.group == 'language'
         run: node tests/bangla-school.mjs
       - name: Grade 1–12 English reading, grammar, writing, audio and timed mock
+        if: matrix.group == 'language'
         run: node tests/english-school.mjs
       - name: Language evidence review and syllabus-gap navigation
+        if: matrix.group == 'language'
         run: node tests/language-curriculum-audit.mjs
       - name: SSC full language model papers, selections, timing and self-review
+        if: matrix.group == 'language'
         run: node tests/ssc-language-models.mjs
       - name: HSC full language model papers, four-group choices, half marks and self-review
+        if: matrix.group == 'language'
         run: node tests/hsc-language-models.mjs
       - name: Science grades 1–12, group paths, digital labs and chapter mock
+        if: matrix.group == 'science-social'
         run: node tests/science-learning.mjs
       - name: SSC and HSC science models, digital practicals, timing and scoring
+        if: matrix.group == 'science-social'
         run: node tests/science-models.mjs
       - name: Social science grades 1–12 and fixed reader
+        if: matrix.group == 'science-social'
         run: node tests/social-study-reader.mjs
       - name: Expanded agricultural prep and full weighted model
+        if: matrix.group == 'core'
         run: node tests/agri-expanded-reader.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-browser-failure
+          name: mobile-browser-failure-${{ matrix.group }}
           path: test-artifacts/
           if-no-files-found: ignore
           retention-days: 7

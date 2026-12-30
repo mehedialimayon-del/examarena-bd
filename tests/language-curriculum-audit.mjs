@@ -25,7 +25,7 @@ try{
  for(const g of (width===390?Array.from({length:12},(_,i)=>i+1):[1,8,10,12])){
   await click('course:grade-'+g);
   for(const [t,books,action] of [['বাংলা',banglaBooks,'bangla'],['English',englishBooks,'english']]){
-   await path.locator('[data-ealp^="topic:"]').filter({hasText:t}).first().click();
+   await path.locator('[data-ealp="topic:'+(t==='বাংলা'?0:1)+'"]').first().click();
    const audit=path.locator('#ealpLanguageAudit');assert.equal(await audit.getAttribute('data-grade'),String(g));assert.equal(await audit.getAttribute('data-subject'),t);assert.equal(await audit.getAttribute('data-status'),'partial');
    await audit.locator('summary').first().click();
    const body=await audit.innerText();assert.ok(body.includes(languageGradeSources[g][1]));assert.ok(body.includes(languageAuditGaps[t][g-1]));
