@@ -57,6 +57,10 @@ jobs:
         run: node tests/science-learning.mjs
       - name: SSC and HSC science models, digital practicals, timing and scoring
         run: node tests/science-models.mjs
+      - name: Social science grades 1–12 and fixed reader
+        run: node tests/social-study-reader.mjs
+      - name: Expanded agricultural prep and full weighted model
+        run: node tests/agri-expanded-reader.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
