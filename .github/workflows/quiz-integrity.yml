@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [core, math, language, science-social]
+        group: [core, math, language, science-social, social-models-books]
     permissions:
       contents: read
     steps:
@@ -86,6 +86,12 @@ jobs:
       - name: Expanded agricultural prep and full weighted model
         if: matrix.group == 'core'
         run: node tests/agri-expanded-reader.mjs
+      - name: SSC HSC social science models and digital geography practical
+        if: matrix.group == 'social-models-books'
+        run: node tests/social-models.mjs
+      - name: Original NCTB book reader and private local PDF workflow
+        if: matrix.group == 'social-models-books'
+        run: node tests/original-book-reader.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
