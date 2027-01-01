@@ -38,7 +38,7 @@
     const n=summary(b), state=record;
     state.read??={};state.results??={};
     let page=clamp(state.last||6,b.pages),mode='page',quiz=null;
-    const setStatus=msg=>{const el=host.querySelector('#eaStudyStatus');if(el)el.textContent=msg;};
+    const setStatus=msg=>{const el=host.querySelector('#eaStudyStatus,#eaStudyReadStatus');if(el)el.textContent=msg;};
     const progress=()=>Object.keys(state.read).filter(p=>state.read[p]===true&&Number.isInteger(b.pagesInfo[Number(p)-1]?.chapter)).length;
     const changePage=v=>{
       page=clamp(v,b.pages);mode='page';quiz=null;state.last=page;persist();
@@ -59,7 +59,7 @@
        (ch?(exact?'<div class="ea-study-badge">পৃষ্ঠার OCR শব্দ-সংকেতের ভিত্তিতে সম্ভাব্য প্রাসঙ্গিক ধারণা · বই দেখে মিলিয়ে নিন</div>'+p.matched.map(id=>conceptCard(id)).join(''):'<div class="ea-study-badge ea-study-review">এই পৃষ্ঠার নির্দিষ্ট বিষয় স্বতন্ত্রভাবে নিশ্চিত নয়'+(p.lowText?' · ছবি/পাঠ-সংকেত সীমিত':'')+'। অধ্যায়ের সহায়ক ধারণাগুলো থেকে নির্বাচন করুন।</div>')+
        '<details class="ea-study-all"><summary>এই অধ্যায়ের সব '+bn(ch.ids.length)+' ধারণা ও লিখিত অনুশীলন</summary>'+ch.ids.filter(id=>!p.matched?.includes(id)).map(id=>conceptCard(id)).join('')+'</details>'+
        '<div class="ea-study-pair">'+btn('mark',checked?'পড়া সম্পন্ন ✓ (বাতিল করুন)':'নিজে পড়ে বুঝেছি','aria-pressed="'+checked+'"')+btn('quiz:'+p.chapter,'অধ্যায় প্রশ্নব্যাংক')+'</div>':'')+
-       '<p role="status" id="eaStudyStatus"></p>'+info('পৃষ্ঠার ধারণা-পথনির্দেশ একটি সহায়ক অধ্যয়ন ব্যবস্থা; এটি বইয়ের প্রতিটি বাক্যের যাচাইকৃত ব্যাখ্যা নয়।')+'</div>';
+       '<p role="status" id="eaStudyReadStatus"></p>'+info('পৃষ্ঠার ধারণা-পথনির্দেশ একটি সহায়ক অধ্যয়ন ব্যবস্থা; এটি বইয়ের প্রতিটি বাক্যের যাচাইকৃত ব্যাখ্যা নয়।')+'</div>';
     }
     function updateChapterResults(){
       container.querySelectorAll('[data-study-chapter-result]').forEach(el=>{
