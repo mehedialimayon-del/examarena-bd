@@ -17,6 +17,7 @@ assert.equal(mapped,1603);assert.equal(matched,1465);assert.equal(Object.values(
 assert.equal(books['ssc-bgs'].pagesInfo[49].chapter,3);assert.equal(books['ssc-bgs'].toc[3].tocStart,46);
 console.log('PASS data: 11 real source records, 137 TOC chapters, 1673 indexed pages, 1603 lesson pages, 1465 OCR term matches, 104 independently keyed concepts, 581 chapter links');
 const index=fs.readFileSync('index.html');
+for(const n of ['social-book-study-data','social-book-study-ui'])assert.ok(index.toString().includes('<script id="ea-'+n+'">\n'+fs.readFileSync('assets/'+n+'.js','utf8')+'</script>'),'standalone inline asset matches '+n);
 const server=http.createServer((req,res)=>{const p=new URL(req.url,'http://localhost').pathname;if(p==='/'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(index)}const file=pathmod.resolve(p.slice(1));if(!file.startsWith(process.cwd()+pathmod.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.statusCode=404;return res.end()}const mime={'.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript'};res.setHeader('Content-Type',mime[pathmod.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res)}).listen(0,'127.0.0.1');
 await new Promise(r=>server.once('listening',r));
 const live=process.env.EA_STUDY_LIVE==='1',url=live?'https://shohojhub.com/modules/examarena-bd':'http://127.0.0.1:'+server.address().port+'/?path=academic';
