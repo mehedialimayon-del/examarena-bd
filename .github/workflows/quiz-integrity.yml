@@ -92,6 +92,9 @@ jobs:
       - name: Original NCTB book reader and private local PDF workflow
         if: matrix.group == 'social-models-books'
         run: node tests/original-book-reader.mjs
+      - name: Verified page index, concept companion, chapter bank and durable reading progress
+        if: matrix.group == 'social-models-books'
+        run: node tests/social-book-study.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
