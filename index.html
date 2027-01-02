@@ -2884,7 +2884,7 @@ function startSocialMock(t){const book=socialBook(track,t);if(!book.length)retur
 function socialBreakdown(qs,a){if(topic!=='__social_mock__')return '';const book=socialBook(track,socialMockTopic),r=primaryMathResults(qs,a.answers);return '<div class="ealp-note" aria-label="সামাজিক বিজ্ঞান অধ্যায়ভিত্তিক ফলাফল">'+Object.entries(r).sort((a,b)=>Number(a[0])-Number(b[0])).map(([i,v])=>'<p>'+esc(book[i].title)+': '+bn(v.correct)+' / '+bn(v.total)+(v.correct<v.total?' · আবার পড়ুন':' ✓')+'</p>').join('')+'</div>'+button('social-book','দুর্বল অধ্যায় আবার পড়ুন')}
 function socialWeakUnits(units,st){return units.filter(u=>u.chapter>=0&&socialBook(track,u.topic).length&&st.scores?.['__social_mock__:'+u.topic]?.chapters?.[u.chapter]?.total>0&&st.scores['__social_mock__:'+u.topic].chapters[u.chapter].correct<st.scores['__social_mock__:'+u.topic].chapters[u.chapter].total);}
 /* ICT: original learning materials and safe offline simulations, never real credentials or network access. */
-const ictData=window.EAIctData||{books:{},sources:{}};
+const ictData=(typeof window!=='undefined'&&window.EAIctData)||{books:{},sources:{}};
 function ictKey(c,t){return c?.grade&&t==='ICT'?(c.grade<=8?String(c.grade):c.grade<=10?'ssc':'hsc'):null;}
 function ictBook(c,t){return ictData.books[ictKey(c,t)]||[];}
 function ictSource(c,t){return ictData.sources[ictKey(c,t)];}
