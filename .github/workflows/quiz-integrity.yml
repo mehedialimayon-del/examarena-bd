@@ -95,6 +95,9 @@ jobs:
       - name: Verified page index, concept companion, chapter bank and durable reading progress
         if: matrix.group == 'social-models-books'
         run: node tests/social-book-study.mjs
+      - name: Every original textbook chapter and lesson page, exact scoring and independent case bank
+        if: matrix.group == 'social-models-books'
+        run: node tests/social-book-all-chapters.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
