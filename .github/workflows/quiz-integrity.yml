@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [core, math, language, science-social, social-models-books]
+        group: [core, math, language, science-social, social-models-books, ict]
     permissions:
       contents: read
     steps:
@@ -98,6 +98,9 @@ jobs:
       - name: Every original textbook chapter and lesson page, exact scoring and independent case bank
         if: matrix.group == 'social-models-books'
         run: node tests/social-book-all-chapters.mjs
+      - name: ICT 1-12, verified original book reader, lessons, labs and mocks
+        if: matrix.group == 'ict'
+        run: node tests/ict-learning.mjs
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v4
